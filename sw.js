@@ -1,5 +1,5 @@
-// Service Worker - Aplicativo da Família
-const CACHE_NAME = 'app-familia-shell-v2';
+// Service Worker v3 - Aplicativo da Família (Offline-First)
+const CACHE_NAME = 'app-familia-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -20,9 +20,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -34,7 +32,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Nunca faz cache de chamadas ao Google Apps Script (apps .js, dados .json, logs e agenda sempre ao vivo)
+  // Chamadas ao Google Apps Script / Drive passam direto (o cache de dados é gerenciado no IndexedDB pelo botão Atualizar)
   if (
     url.hostname.includes('script.google.com') ||
     url.hostname.includes('script.googleusercontent.com') ||
@@ -43,16 +41,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Estratégia Network-First: tenta buscar a versão mais nova da casca; se estiver offline, usa o cache
+  // Cache-First com atualização em segundo plano (Stale-While-Revalidate) para abertura instantânea no celular
   event.respondWith(
-    fetch(req)
-      .then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-        }
-        return response;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    caches.match(req).then((cached) => {
+      const fetchPromise = fetch(req)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+
+      return cached || fetchPromise;
+    })
   );
 });

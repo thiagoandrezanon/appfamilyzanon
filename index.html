@@ -2,271 +2,544 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aplicativo da Família</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Família Zanon</title>
 
-  <!-- Configuração PWA (instalação na tela inicial em tela cheia) -->
+  <!-- PWA -->
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#1e3a8a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Família">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
 
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg: #f3f5fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
       --text: #0f172a;
+      --text-2: #334155;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.08);
       --primary: #2563eb;
+      --primary-dark: #1e3a8a;
       --primary-soft: #eff6ff;
-      --danger: #dc2626;
       --success: #10b981;
-    }
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.18);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    header {
-      background: var(--card);
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      overscroll-behavior-y: contain;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== TOP APP BAR (SUB-TELAS) ==================== */
+    .app-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .app-topbar.visible { display: flex; }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); background: #f1f5f9; }
+    .icon-btn.spinning svg, .icon-btn.spinning span {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .topbar-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+
+    /* ==================== HOME HERO (ESTILO APP DE BANCO) ==================== */
+    .home-hero {
+      background: linear-gradient(145deg, #172554 0%, #1d4ed8 55%, #3b82f6 100%);
+      color: #ffffff;
+      padding: calc(16px + var(--safe-top)) 18px 26px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .home-hero::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+      top: -60px;
+      right: -45px;
+      pointer-events: none;
+    }
+
+    .hero-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      flex-wrap: wrap;
-    }
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
     }
 
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
+    .user-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background 0.15s;
-    }
-    .btn:hover { background: #f8fafc; }
-    .btn-primary {
-      background: var(--primary);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-user {
-      background: var(--primary-soft);
-      border-color: #bfdbfe;
-      color: #1e40af;
-    }
-    .btn-install {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 20px auto;
-      padding: 0 16px 48px;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      align-items: center;
-    }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      padding: 6px 12px;
+      padding: 6px 13px 6px 6px;
       border-radius: 999px;
-      font-size: 13px;
       cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .user-pill:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.22); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
-    }
-    .app-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .app-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    }
-    .app-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-weight: 800;
+      font-size: 14px;
       color: #fff;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
-    .app-meta {
+
+    .user-greet {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
+    }
+    .user-greet small { font-size: 10px; opacity: 0.8; font-weight: 500; }
+    .user-greet strong { font-size: 14px; font-weight: 700; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .hero-icon-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.26); }
+    .hero-icon-btn.spinning span { display: inline-block; animation: spin 0.8s linear infinite; }
+
+    .hero-status-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(15, 23, 42, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .sync-dot.pending { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+    .sync-dot.syncing { background: #60a5fa; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .install-chip {
+      display: none;
+      border: none;
+      background: #10b981;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    /* ==================== CONTAINER PRINCIPAL ==================== */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 0 calc(28px + var(--safe-bottom));
+    }
+
+    #menu-view {
+      padding: 18px 14px 20px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    #app-view {
+      display: none;
+      padding: 14px 14px 28px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    #logs-view {
+      display: none;
+      padding: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== GRADE COMPACTA DE APPS ==================== */
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
       color: var(--muted);
+      margin: 0 4px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .app-card h3 { margin: 4px 0 0; font-size: 16px; }
-    .app-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; flex: 1; }
 
-    .panel {
-      background: var(--card);
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (min-width: 780px) {
+      .app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .app-tile {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 16px 14px 15px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(.2,.8,.2,1), box-shadow 0.14s ease;
+      user-select: none;
+    }
+    .app-tile:active {
+      transform: scale(0.95);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+    @media (hover: hover) {
+      .app-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    .tile-glow {
+      position: absolute;
+      top: -26px;
+      right: -26px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .tile-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+    }
+
+    .tile-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tile-dot-cached {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      opacity: 0.7;
+    }
+
+    /* ==================== BOTÕES BASE (USADOS PELOS APPS) ==================== */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+    }
+    .btn-soft {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: none;
+    }
+    .btn-danger {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
     }
 
     .status-box {
       text-align: center;
-      padding: 36px 20px;
+      padding: 32px 18px;
       color: var(--muted);
-      background: var(--card);
-      border-radius: 14px;
-      border: 1px dashed var(--border);
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px dashed rgba(15, 23, 42, 0.14);
+      font-size: 14px;
       line-height: 1.5;
     }
 
-    /* Logs */
-    .log-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .log-select {
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #fff;
-      font-size: 13px;
-    }
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .summary-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #f8fafc;
-    }
-    .summary-card h4 { margin: 0 0 6px; font-size: 14px; }
-    .summary-card div { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .log-table-wrap { overflow-x: auto; }
-    table.log-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    table.log-table th, table.log-table td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    table.log-table th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .badge-user { background: #dbeafe; color: #1e40af; }
-    .badge-app { background: #dcfce7; color: #166534; }
-
-    /* Modal de Identificação */
-    .modal-backdrop {
+    /* ==================== BOTTOM SHEET NATIVO (GLOBAL) ==================== */
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      background: var(--surface);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(.16, 1, .3, 1);
+      padding-bottom: calc(16px + var(--safe-bottom));
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    .sheet-handle-wrap {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+
+    .sheet-head {
+      padding: 8px 20px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+    .sheet-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .sheet-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      flex-shrink: 0;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 22px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    .sheet-body {
+      padding: 16px 20px 10px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
-    .modal h2 { margin: 0 0 6px; font-size: 18px; }
-    .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+    /* ==================== MENU DISCRETO (⋮) ==================== */
+    .menu-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-action-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .menu-action-item:active { transform: scale(0.98); background: #eff6ff; }
+    .menu-action-item small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+
+    /* ==================== MODAL USUÁRIO ==================== */
     .user-chips {
       display: flex;
       flex-wrap: wrap;
@@ -276,71 +549,169 @@
     .user-chip-btn {
       border: 1px solid #bfdbfe;
       background: #eff6ff;
-      color: #1e40af;
-      padding: 8px 14px;
+      color: #1d4ed8;
+      padding: 9px 15px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 700;
       cursor: pointer;
     }
-    .user-chip-btn:hover { background: #dbeafe; }
     .modal-form { display: flex; gap: 8px; }
     .modal-input {
       flex: 1;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
     }
+    .modal-input:focus { border-color: var(--primary); }
 
+    /* ==================== LOGS COMPACTOS ==================== */
+    .log-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .log-select {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .log-card-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .log-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge-user { background: #dbeafe; color: #1e40af; }
+    .badge-app { background: #dcfce7; color: #166534; }
+
+    /* ==================== TOAST FLUTUANTE ==================== */
     #toast {
       position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(22px + var(--safe-bottom));
       left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
+      transform: translate(-50%, 16px);
+      background: rgba(15, 23, 42, 0.94);
       color: #fff;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-size: 13px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 150;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 300;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      max-width: 88vw;
+      text-align: center;
     }
-    #toast.show { opacity: 1; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Skeleton de carregamento inicial */
+    .skel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .skel-card {
+      height: 112px;
+      border-radius: 22px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <button id="btn-voltar" class="btn" style="display:none;" onclick="voltarMenu()">← Voltar</button>
-      <h1 id="header-title">🏠 Aplicativo da Família</h1>
+
+  <!-- HERO DA TELA INICIAL -->
+  <section id="home-hero" class="home-hero">
+    <div class="hero-row">
+      <button id="btn-usuario" class="user-pill" onclick="abrirSheetUsuario(true)">
+        <span id="user-avatar" class="user-avatar">?</span>
+        <span class="user-greet">
+          <small>Família Zanon</small>
+          <strong id="user-name-label">Identificar-se</strong>
+        </span>
+      </button>
+
+      <div class="hero-actions">
+        <button id="btn-sync-home" class="hero-icon-btn" onclick="sincronizarTudo(true)" title="Atualizar do Google Drive">
+          <span>↻</span>
+        </button>
+        <button class="hero-icon-btn" onclick="abrirMenuOpcoes()" title="Mais opções">
+          <span>⋮</span>
+        </button>
+      </div>
     </div>
-    <div class="header-actions">
-      <button id="btn-instalar" class="btn btn-install" style="display:none;" onclick="instalarPwa()">📲 Instalar</button>
-      <button id="btn-usuario" class="btn btn-user" onclick="abrirModalUsuario(true)">👤 Identificar-se</button>
-      <button id="btn-logs" class="btn" onclick="abrirLogs()">📋 Logs</button>
-      <button id="btn-recarregar" class="btn" onclick="carregarHub()">↻ Atualizar</button>
+
+    <div class="hero-status-bar">
+      <div class="sync-badge" id="sync-badge">
+        <span class="sync-dot" id="sync-dot"></span>
+        <span id="sync-label">Pronto offline</span>
+      </div>
+      <button id="btn-instalar" class="install-chip">📲 Instalar</button>
     </div>
+  </section>
+
+  <!-- TOPBAR COMPACTA DENTRO DOS APPS / LOGS -->
+  <header id="app-topbar" class="app-topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" onclick="voltarMenu()" title="Voltar">←</button>
+      <div id="topbar-title" class="topbar-title">Aplicativo</div>
+    </div>
+    <button id="btn-sync-app" class="icon-btn" onclick="sincronizarAppAtual()" title="Atualizar dados do Drive">
+      <span>↻</span>
+    </button>
   </header>
 
   <main>
     <div id="menu-view"></div>
-    <div id="app-view" class="panel" style="display:none;"></div>
-    <div id="logs-view" class="panel" style="display:none;"></div>
+    <div id="app-view"></div>
+    <div id="logs-view"></div>
   </main>
 
-  <!-- Modal de Identificação de Usuário -->
-  <div id="user-modal" class="modal-backdrop">
-    <div class="modal">
-      <h2>Quem está usando?</h2>
-      <p>Seu nome será usado para registrar o histórico de uso nos aplicativos da família.</p>
-      <div id="user-chips" class="user-chips"></div>
-      <form id="user-form" class="modal-form">
-        <input id="user-input" class="modal-input" type="text" placeholder="Digite seu nome..." maxlength="40" required />
-        <button type="submit" class="btn btn-primary">Entrar</button>
-      </form>
+  <!-- BOTTOM SHEET NATIVO REUTILIZÁVEL -->
+  <div id="global-sheet" class="sheet-backdrop">
+    <div class="sheet-panel" id="global-sheet-panel">
+      <div class="sheet-handle-wrap" id="global-sheet-handle"><div class="sheet-handle"></div></div>
+      <div class="sheet-head">
+        <div>
+          <h3 id="global-sheet-title" class="sheet-title"></h3>
+          <div id="global-sheet-sub" class="sheet-sub"></div>
+        </div>
+        <button id="global-sheet-close" class="sheet-close" type="button">✕</button>
+      </div>
+      <div id="global-sheet-body" class="sheet-body"></div>
     </div>
   </div>
 
@@ -348,24 +719,120 @@
 
   <script>
     // ========================================================================
-    // PONTE HÍBRIDA (PWA hospedado, Apps Script ou arquivo HTML local)
+    // CONFIGURAÇÃO DO BACKEND (Google Apps Script)
     // ========================================================================
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby8u3XO4N8sgQbZ4aDJdKpTNE5FrZwySGHsHimbyq3Mfa4XdFhPFcFKTsmz6oa1oWfY/exec';
     const RODANDO_NO_APPS_SCRIPT = Boolean(window.google && window.google.script && window.google.script.run);
+    const STORAGE_USER_KEY = 'app_familia_usuario_atual';
 
+    // Registro do Service Worker (casca PWA offline)
+    if ('serviceWorker' in navigator && !RODANDO_NO_APPS_SCRIPT && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Botão Instalar PWA
+    let _deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      _deferredInstallPrompt = e;
+      const btn = document.getElementById('btn-instalar');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+    document.getElementById('btn-instalar').addEventListener('click', async () => {
+      if (!_deferredInstallPrompt) return;
+      _deferredInstallPrompt.prompt();
+      await _deferredInstallPrompt.userChoice;
+      _deferredInstallPrompt = null;
+      document.getElementById('btn-instalar').style.display = 'none';
+    });
+
+    // ========================================================================
+    // MOTOR OFFLINE (IndexedDB — guarda apps .js, dados .json e fila offline)
+    // ========================================================================
+    const HUB_DB = (() => {
+      const DB_NAME = 'AppFamiliaOfflineDB';
+      const DB_VERSION = 1;
+      let _dbPromise = null;
+
+      function open() {
+        if (_dbPromise) return _dbPromise;
+        _dbPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+            if (!db.objectStoreNames.contains('appdata')) db.createObjectStore('appdata');
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+        return _dbPromise;
+      }
+
+      async function get(store, key) {
+        const db = await open();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          const tx = db.transaction(store, 'readonly');
+          const req = tx.objectStore(store).get(key);
+          req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      async function set(store, key, val) {
+        const db = await open();
+        if (!db) return;
+        return new Promise((resolve) => {
+          const tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+
+      async function getAllKeys(store) {
+        const db = await open();
+        if (!db) return [];
+        return new Promise((resolve) => {
+          const tx = db.transaction(store, 'readonly');
+          const req = tx.objectStore(store).getAllKeys();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      }
+
+      async function clearAll() {
+        const db = await open();
+        if (!db) return;
+        return new Promise((resolve) => {
+          const tx = db.transaction(['meta', 'appdata'], 'readwrite');
+          tx.objectStore('meta').clear();
+          tx.objectStore('appdata').clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+
+      return { get, set, getAllKeys, clearAll };
+    })();
+
+    // ========================================================================
+    // PONTE COM GOOGLE APPS SCRIPT
+    // ========================================================================
     function chamarBackend(acao, args = [], usarPost = false) {
-      // 1. Quando aberto pela URL do Google Apps Script
       if (RODANDO_NO_APPS_SCRIPT) {
         return new Promise((resolve, reject) => {
           google.script.run
             .withSuccessHandler(resolve)
             .withFailureHandler(reject)[acao](...args);
         });
-      }
-
-      // 2. Quando aberto pelo PWA (GitHub Pages / Netlify) ou arquivo local
-      if (!WEB_APP_URL || WEB_APP_URL.includes('COLE_AQUI')) {
-        return Promise.reject(new Error('Configure a URL do Web App na variável WEB_APP_URL.'));
       }
 
       const requisicao = usarPost
@@ -382,42 +849,38 @@
         try {
           json = JSON.parse(texto);
         } catch (e) {
-          throw new Error(
-            'O Apps Script retornou HTML em vez de JSON. Atualize o Código.gs no Apps Script e publique uma Nova Versão em Implantar > Gerenciar implantações.'
-          );
+          throw new Error('Resposta inválida do Apps Script.');
         }
-        if (!json.ok) {
-          throw new Error(json.error || 'Erro desconhecido no Apps Script.');
-        }
+        if (!json.ok) throw new Error(json.error || 'Erro no servidor.');
         return json.data;
       });
     }
     window.chamarBackend = chamarBackend;
 
-    const STORAGE_USER_KEY = 'app_familia_usuario_atual';
-
+    // ========================================================================
+    // ESTADO GLOBAL & HELPERS DE UI (BOTTOM SHEET, COPY, HAPTIC, TOAST)
+    // ========================================================================
     const ESTADO_HUB = {
       usuario: localStorage.getItem(STORAGE_USER_KEY) || '',
-      categoriaAtiva: 'Todas',
       usuariosConhecidos: [],
-      metaArquivos: {}
+      metaArquivos: {},
+      appAbertoId: null,
+      cachedAppIds: new Set(),
+      pendingSaves: {},
+      syncedAt: null,
+      sincronizando: false
     };
 
     window.APP_HUB = {
       apps: {},
       registrar(definicao) {
-        if (!definicao || !definicao.id) {
-          throw new Error("O app precisa ter um campo 'id'.");
-        }
+        if (!definicao || !definicao.id) throw new Error("App sem 'id'.");
         this.apps[definicao.id] = definicao;
       }
     };
 
-    function detectarDispositivo() {
-      const ua = navigator.userAgent || '';
-      if (/tablet|ipad/i.test(ua)) return 'Tablet';
-      if (/mobile|android|iphone/i.test(ua)) return 'Celular';
-      return 'Computador';
+    function haptic() {
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
     }
 
     function escaparHtml(str) {
@@ -428,453 +891,692 @@
         .replace(/"/g, '&quot;');
     }
 
-    function formatarDataHora(iso) {
-      if (!iso) return '-';
-      const d = new Date(iso);
-      if (isNaN(d.getTime())) return iso;
-      return d.toLocaleString('pt-BR', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      });
-    }
-
     function notificar(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    // ------------------------------------------------------------------------
-    // INSTALAÇÃO PWA (Service Worker + botão Instalar)
-    // ------------------------------------------------------------------------
-    let _promptInstalacao = null;
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !RODANDO_NO_APPS_SCRIPT) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      _promptInstalacao = e;
-      const btn = document.getElementById('btn-instalar');
-      if (btn) btn.style.display = 'inline-flex';
-    });
-
-    window.addEventListener('appinstalled', () => {
-      _promptInstalacao = null;
-      const btn = document.getElementById('btn-instalar');
-      if (btn) btn.style.display = 'none';
-      notificar('Aplicativo instalado na tela inicial!');
-    });
-
-    async function instalarPwa() {
-      if (!_promptInstalacao) return;
-      _promptInstalacao.prompt();
-      const escolha = await _promptInstalacao.userChoice;
-      if (escolha && escolha.outcome === 'accepted') {
-        _promptInstalacao = null;
-        document.getElementById('btn-instalar').style.display = 'none';
+    function copiarTextoGlobal(texto, rotulo) {
+      if (!texto) return;
+      haptic();
+      const ok = () => notificar(`${rotulo || 'Copiado'} copiado!`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(ok).catch(() => fallbackCopy(texto, ok));
+      } else {
+        fallbackCopy(texto, ok);
       }
     }
 
-    // ------------------------------------------------------------------------
-    // GESTÃO DE USUÁRIO E LOGS
-    // ------------------------------------------------------------------------
-
-    function atualizarBotaoUsuario() {
-      const btn = document.getElementById('btn-usuario');
-      btn.textContent = ESTADO_HUB.usuario ? `👤 ${ESTADO_HUB.usuario}` : '👤 Identificar-se';
+    function fallbackCopy(texto, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) {}
+      document.body.removeChild(ta);
     }
 
-    function registrarEventoLog(appId, appNome, acao, detalhes) {
-      if (!ESTADO_HUB.usuario) return Promise.resolve();
-      return chamarBackend('registrarLog', [{
+    // Bottom Sheet Controller
+    let _sheetClosable = true;
+    const sheetEl = document.getElementById('global-sheet');
+    const sheetTitleEl = document.getElementById('global-sheet-title');
+    const sheetSubEl = document.getElementById('global-sheet-sub');
+    const sheetBodyEl = document.getElementById('global-sheet-body');
+    const sheetCloseBtn = document.getElementById('global-sheet-close');
+
+    function openSheet({ title = '', subtitle = '', html = '', closable = true, onReady = null }) {
+      _sheetClosable = closable;
+      sheetTitleEl.textContent = title;
+      sheetSubEl.textContent = subtitle || '';
+      sheetSubEl.style.display = subtitle ? 'block' : 'none';
+      sheetCloseBtn.style.display = closable ? 'flex' : 'none';
+      sheetBodyEl.innerHTML = html;
+      sheetEl.classList.add('open');
+      if (typeof onReady === 'function') onReady(sheetBodyEl);
+    }
+
+    function closeSheet() {
+      sheetEl.classList.remove('open');
+    }
+
+    sheetCloseBtn.addEventListener('click', () => { if (_sheetClosable) closeSheet(); });
+    document.getElementById('global-sheet-handle').addEventListener('click', () => { if (_sheetClosable) closeSheet(); });
+    sheetEl.addEventListener('click', (e) => {
+      if (e.target === sheetEl && _sheetClosable) closeSheet();
+    });
+
+    window.APP_UI = {
+      openSheet,
+      closeSheet,
+      copy: copiarTextoGlobal,
+      toast: notificar,
+      haptic
+    };
+
+    function detectarDispositivo() {
+      const ua = navigator.userAgent || '';
+      if (/tablet|ipad/i.test(ua)) return 'Tablet';
+      if (/mobile|android|iphone/i.test(ua)) return 'Celular';
+      return 'Computador';
+    }
+
+    function formatarDataHoraCurta(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const hoje = new Date();
+      const mesmoDia = d.getDate() === hoje.getDate() && d.getMonth() === hoje.getMonth() && d.getFullYear() === hoje.getFullYear();
+      const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (mesmoDia) return `hoje ${hora}`;
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${hora}`;
+    }
+
+    function atualizarStatusSync(textoOverride, tipo = 'ok') {
+      const dot = document.getElementById('sync-dot');
+      const lbl = document.getElementById('sync-label');
+      if (!dot || !lbl) return;
+      dot.className = 'sync-dot' + (tipo === 'syncing' ? ' syncing' : tipo === 'pending' ? ' pending' : '');
+      if (textoOverride) {
+        lbl.textContent = textoOverride;
+        return;
+      }
+      const pendCount = Object.keys(ESTADO_HUB.pendingSaves || {}).length;
+      if (pendCount > 0) {
+        dot.className = 'sync-dot pending';
+        lbl.textContent = `${pendCount} alteração(ões) offline • toque ↻`;
+      } else if (ESTADO_HUB.syncedAt) {
+        lbl.textContent = `Offline pronto • sync ${formatarDataHoraCurta(ESTADO_HUB.syncedAt)}`;
+      } else {
+        lbl.textContent = 'Pronto para sincronizar';
+      }
+    }
+
+    // ========================================================================
+    // USUÁRIO E FILA DE LOGS OFFLINE
+    // ========================================================================
+    function atualizarBotaoUsuario() {
+      const nome = ESTADO_HUB.usuario || '';
+      document.getElementById('user-name-label').textContent = nome || 'Identificar-se';
+      document.getElementById('user-avatar').textContent = nome ? nome.trim().charAt(0).toUpperCase() : '?';
+    }
+
+    async function enfileirarLog(appId, appNome, acao, detalhes) {
+      if (!ESTADO_HUB.usuario) return;
+      const item = {
         usuario: ESTADO_HUB.usuario,
         appId: appId || 'hub',
         appNome: appNome || 'Aplicativo da Família',
         acao: acao || 'acesso',
         detalhes: detalhes || '',
         dispositivo: detectarDispositivo()
-      }], true).catch(() => {});
+      };
+      // Em modo offline-first, nunca trava a navegação: guarda na fila local
+      // e envia quando sincronizar ou em segundo plano se online após salvar
+      const fila = (await HUB_DB.get('meta', 'log_queue')) || [];
+      fila.push(item);
+      await HUB_DB.set('meta', 'log_queue', fila.slice(-60));
     }
 
-    function abrirModalUsuario(permitirFechar) {
-      const modal = document.getElementById('user-modal');
-      const chips = document.getElementById('user-chips');
-      const input = document.getElementById('user-input');
+    async function enviarFilaDeLogs() {
+      const fila = (await HUB_DB.get('meta', 'log_queue')) || [];
+      if (fila.length === 0) return;
+      const restantes = [];
+      for (const item of fila) {
+        try {
+          await chamarBackend('registrarLog', [item], true);
+        } catch (e) {
+          restantes.push(item);
+          break;
+        }
+      }
+      await HUB_DB.set('meta', 'log_queue', restantes);
+    }
 
-      chips.innerHTML = '';
-      ESTADO_HUB.usuariosConhecidos.forEach(nome => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'user-chip-btn';
-        b.textContent = nome;
-        b.onclick = () => definirUsuario(nome);
-        chips.appendChild(b);
+    async function enviarPendenciasOffline() {
+      const pend = (await HUB_DB.get('meta', 'pending_saves')) || {};
+      const ids = Object.keys(pend);
+      for (const appId of ids) {
+        const entry = pend[appId];
+        try {
+          await chamarBackend('salvarDados', [appId, entry.dados, entry.contexto], true);
+          delete pend[appId];
+          await HUB_DB.set('appdata', appId, { data: entry.dados, syncedAt: new Date().toISOString(), dirty: false });
+        } catch (e) {
+          // Mantém pendente se falhar
+        }
+      }
+      ESTADO_HUB.pendingSaves = pend;
+      await HUB_DB.set('meta', 'pending_saves', pend);
+    }
+
+    function abrirSheetUsuario(permitirFechar) {
+      const chipsHtml = ESTADO_HUB.usuariosConhecidos.length
+        ? `<div class="user-chips">${ESTADO_HUB.usuariosConhecidos.map(u => `<button type="button" class="user-chip-btn" data-pick-user="${escaparHtml(u)}">${escaparHtml(u)}</button>`).join('')}</div>`
+        : '';
+      openSheet({
+        title: 'Quem está usando?',
+        subtitle: 'Salvo neste celular para registrar quem editou cada item.',
+        closable: permitirFechar,
+        html: `
+          ${chipsHtml}
+          <form id="hub-user-form" class="modal-form">
+            <input id="hub-user-inp" class="modal-input" type="text" placeholder="Digite seu nome..." maxlength="40" required />
+            <button type="submit" class="btn btn-primary">Entrar</button>
+          </form>
+        `,
+        onReady: (body) => {
+          body.querySelectorAll('[data-pick-user]').forEach(btn => {
+            btn.addEventListener('click', () => definirUsuario(btn.dataset.pickUser));
+          });
+          body.querySelector('#hub-user-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            definirUsuario(body.querySelector('#hub-user-inp').value);
+          });
+        }
       });
-
-      input.value = '';
-      modal.classList.add('open');
-      modal.dataset.closable = permitirFechar ? '1' : '0';
-      setTimeout(() => input.focus(), 50);
     }
 
     function definirUsuario(nome) {
       const limpo = String(nome || '').trim();
       if (!limpo) return;
-
-      const trocou = ESTADO_HUB.usuario && ESTADO_HUB.usuario !== limpo;
       ESTADO_HUB.usuario = limpo;
       localStorage.setItem(STORAGE_USER_KEY, limpo);
       atualizarBotaoUsuario();
-
       if (!ESTADO_HUB.usuariosConhecidos.some(u => u.toLowerCase() === limpo.toLowerCase())) {
         ESTADO_HUB.usuariosConhecidos.push(limpo);
+        HUB_DB.set('meta', 'usuarios', ESTADO_HUB.usuariosConhecidos);
       }
-
-      document.getElementById('user-modal').classList.remove('open');
+      closeSheet();
       notificar(`Olá, ${limpo}!`);
-      registrarEventoLog(
-        'hub',
-        'Aplicativo da Família',
-        trocou ? 'trocar_usuario' : 'acessar_hub',
-        trocou ? `Trocou usuário ativo para ${limpo}` : 'Abriu o Aplicativo da Família'
-      );
+      enfileirarLog('hub', 'Aplicativo da Família', 'definir_usuario', `Usuário ativo: ${limpo}`);
     }
 
-    document.getElementById('user-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      definirUsuario(document.getElementById('user-input').value);
-    });
+    function abrirMenuOpcoes() {
+      haptic();
+      openSheet({
+        title: 'Opções do Hub',
+        subtitle: ESTADO_HUB.syncedAt ? `Última atualização: ${formatarDataHoraCurta(ESTADO_HUB.syncedAt)}` : 'Modo Offline-First ativo',
+        html: `
+          <div class="menu-action-list">
+            <button type="button" class="menu-action-item" id="opt-sync">
+              <span style="font-size:20px;">↻</span>
+              <div>Sincronizar tudo agora<small>Baixa apps novos e atualiza dados do Drive</small></div>
+            </button>
+            <button type="button" class="menu-action-item" id="opt-logs">
+              <span style="font-size:20px;">📋</span>
+              <div>Registro de Uso (Logs)<small>Ver histórico de quem usou os apps</small></div>
+            </button>
+            <button type="button" class="menu-action-item" id="opt-user">
+              <span style="font-size:20px;">👤</span>
+              <div>Trocar usuário<small>Atual: ${escaparHtml(ESTADO_HUB.usuario || 'Não identificado')}</small></div>
+            </button>
+            <button type="button" class="menu-action-item" id="opt-clear">
+              <span style="font-size:20px;">🧹</span>
+              <div>Limpar cache offline<small>Força baixar todos os apps e dados do zero</small></div>
+            </button>
+          </div>
+        `,
+        onReady: (body) => {
+          body.querySelector('#opt-sync').addEventListener('click', () => { closeSheet(); sincronizarTudo(true); });
+          body.querySelector('#opt-logs').addEventListener('click', () => { closeSheet(); abrirLogs(); });
+          body.querySelector('#opt-user').addEventListener('click', () => { closeSheet(); abrirSheetUsuario(true); });
+          body.querySelector('#opt-clear').addEventListener('click', async () => {
+            if (!confirm('Limpar dados em cache neste celular e baixar tudo novamente?')) return;
+            closeSheet();
+            await HUB_DB.clearAll();
+            ESTADO_HUB.cachedAppIds.clear();
+            ESTADO_HUB.syncedAt = null;
+            sincronizarTudo(true);
+          });
+        }
+      });
+    }
 
-    document.getElementById('user-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'user-modal' && e.target.dataset.closable === '1' && ESTADO_HUB.usuario) {
-        e.target.classList.remove('open');
-      }
-    });
+    // ========================================================================
+    // API ENTREGUE PARA CADA APP (OFFLINE-FIRST + SYNC SOB DEMANDA)
+    // ========================================================================
+    function criarApiParaApp(app, forcarOnlineNaAbertura = false) {
+      let primeiraCargaFeita = false;
 
-    // ------------------------------------------------------------------------
-    // API ENTREGUE PARA CADA APLICATIVO (.js)
-    // ------------------------------------------------------------------------
-
-    function criarApiParaApp(app) {
       return {
         get usuario() {
           return ESTADO_HUB.usuario || 'Anônimo';
         },
-        carregar() {
-          return chamarBackend('carregarDados', [app.id], false).then(dados => {
-            if (dados !== null && dados !== undefined) {
-              return dados;
+
+        async carregar(opts = {}) {
+          const forcarOnline = Boolean(opts && opts.forceOnline) || (primeiraCargaFeita) || forcarOnlineNaAbertura;
+          primeiraCargaFeita = true;
+
+          // 1. Se não forçar online, retorna instantaneamente do cache local (0ms!)
+          if (!forcarOnline) {
+            const cached = await HUB_DB.get('appdata', app.id);
+            if (cached && cached.data !== undefined && cached.data !== null) {
+              return JSON.parse(JSON.stringify(cached.data));
+            }
+          }
+
+          // 2. Busca no Google Drive (na 1ª abertura do app ou quando usuário clica em Sincronizar)
+          try {
+            const dados = await chamarBackend('carregarDados', [app.id], false);
+            const finalData = (dados !== null && dados !== undefined)
+              ? dados
+              : JSON.parse(JSON.stringify(app.dadosIniciais || {}));
+            await HUB_DB.set('appdata', app.id, {
+              data: finalData,
+              syncedAt: new Date().toISOString(),
+              dirty: false
+            });
+            ESTADO_HUB.cachedAppIds.add(app.id);
+            return JSON.parse(JSON.stringify(finalData));
+          } catch (err) {
+            // Fallback offline se falhar conexão
+            const cached = await HUB_DB.get('appdata', app.id);
+            if (cached && cached.data !== undefined && cached.data !== null) {
+              notificar('Sem conexão — usando versão offline');
+              return JSON.parse(JSON.stringify(cached.data));
             }
             return JSON.parse(JSON.stringify(app.dadosIniciais || {}));
-          });
+          }
         },
-        salvar(novosDados, logInfo) {
+
+        async salvar(novosDados, logInfo) {
+          const copia = JSON.parse(JSON.stringify(novosDados));
           const contexto = {
             usuario: ESTADO_HUB.usuario || 'Anônimo',
             appNome: app.nome,
             acao: (logInfo && logInfo.acao) ? logInfo.acao : 'salvar_dados',
-            detalhes: (logInfo && logInfo.detalhes) ? logInfo.detalhes : 'Atualizou dados do aplicativo',
+            detalhes: (logInfo && logInfo.detalhes) ? logInfo.detalhes : 'Atualizou dados',
             dispositivo: detectarDispositivo()
           };
-          return chamarBackend('salvarDados', [app.id, novosDados, contexto], true);
+
+          // Salva localmente na hora (nunca perde dados mesmo sem internet)
+          await HUB_DB.set('appdata', app.id, {
+            data: copia,
+            syncedAt: new Date().toISOString(),
+            dirty: true
+          });
+          ESTADO_HUB.cachedAppIds.add(app.id);
+
+          try {
+            const res = await chamarBackend('salvarDados', [app.id, copia, contexto], true);
+            await HUB_DB.set('appdata', app.id, {
+              data: copia,
+              syncedAt: new Date().toISOString(),
+              dirty: false
+            });
+            return res;
+          } catch (e) {
+            // Salva na fila pendente para subir no próximo ↻
+            const pend = (await HUB_DB.get('meta', 'pending_saves')) || {};
+            pend[app.id] = { dados: copia, contexto, salvoEm: new Date().toISOString() };
+            ESTADO_HUB.pendingSaves = pend;
+            await HUB_DB.set('meta', 'pending_saves', pend);
+            atualizarStatusSync();
+            notificar('Salvo offline! Toque ↻ quando conectar.');
+            return { ok: true, offline: true };
+          }
         },
+
         registrarLog(acao, detalhes) {
-          return registrarEventoLog(app.id, app.nome, acao, detalhes);
+          return enfileirarLog(app.id, app.nome, acao, detalhes);
         },
-        notificar
+
+        notificar,
+        ui: window.APP_UI
       };
     }
 
-    // ------------------------------------------------------------------------
-    // CARREGAMENTO E NAVEGAÇÃO DO HUB
-    // ------------------------------------------------------------------------
-
-    function carregarHub() {
-      const menu = document.getElementById('menu-view');
-      menu.innerHTML = '<div class="status-box">Carregando aplicativos da pasta "Aplicativo HTML"...</div>';
+    // ========================================================================
+    // EXECUÇÃO DOS APPS EM CACHE & SINCRONIZAÇÃO SOB DEMANDA
+    // ========================================================================
+    function registrarCodigosApps(arquivos) {
       window.APP_HUB.apps = {};
       ESTADO_HUB.metaArquivos = {};
+      const erros = [];
 
-      chamarBackend('listarApps', [], false)
-        .then(res => {
-          const arquivos = (res && res.apps) ? res.apps : [];
-          const erros = [];
-
-          arquivos.forEach(item => {
-            const idsAntes = new Set(Object.keys(window.APP_HUB.apps));
-            try {
-              new Function(item.codigo)();
-              Object.keys(window.APP_HUB.apps).forEach(id => {
-                if (!idsAntes.has(id)) {
-                  ESTADO_HUB.metaArquivos[id] = {
-                    arquivo: item.arquivo,
-                    atualizadoEm: item.atualizadoEm
-                  };
-                }
-              });
-            } catch (e) {
-              erros.push(`${item.arquivo}: ${e.message}`);
+      (arquivos || []).forEach(item => {
+        const idsAntes = new Set(Object.keys(window.APP_HUB.apps));
+        try {
+          new Function(item.codigo)();
+          Object.keys(window.APP_HUB.apps).forEach(id => {
+            if (!idsAntes.has(id)) {
+              ESTADO_HUB.metaArquivos[id] = {
+                arquivo: item.arquivo,
+                atualizadoEm: item.atualizadoEm
+              };
             }
           });
+        } catch (e) {
+          erros.push(`${item.arquivo}: ${e.message}`);
+        }
+      });
 
-          renderizarMenu(erros);
-        })
-        .catch(err => {
-          menu.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao conectar ao Drive:<br>${escaparHtml(err.message)}</div>`;
-        });
+      return erros;
     }
 
-    function selecionarCategoria(cat) {
-      ESTADO_HUB.categoriaAtiva = cat;
-      renderizarMenu([]);
+    async function sincronizarTudo(mostrarFeedback = false) {
+      if (ESTADO_HUB.sincronizando) return;
+      ESTADO_HUB.sincronizando = true;
+      const btnHome = document.getElementById('btn-sync-home');
+      if (btnHome) btnHome.classList.add('spinning');
+      atualizarStatusSync('Conectando ao Drive...', 'syncing');
+
+      try {
+        // 1. Sobe alterações feitas offline antes de baixar
+        await enviarPendenciasOffline();
+
+        // 2. Baixa lista atualizada de apps (.js) e usuários em paralelo
+        const [resApps, listaUsers] = await Promise.all([
+          chamarBackend('listarApps', [], false),
+          chamarBackend('listarUsuarios', [], false).catch(() => null)
+        ]);
+
+        const arquivos = (resApps && resApps.apps) ? resApps.apps : [];
+        await HUB_DB.set('meta', 'apps_bundle', arquivos);
+
+        if (Array.isArray(listaUsers)) {
+          ESTADO_HUB.usuariosConhecidos = listaUsers;
+          await HUB_DB.set('meta', 'usuarios', listaUsers);
+        }
+
+        const erros = registrarCodigosApps(arquivos);
+
+        // 3. Atualiza em paralelo os dados (.json) dos apps para ficarem 100% offline
+        atualizarStatusSync('Atualizando dados offline...', 'syncing');
+        const appList = Object.values(window.APP_HUB.apps);
+        await Promise.allSettled(appList.map(async (app) => {
+          // Agenda consulta Google Calendar ao vivo, mas guarda config; todos os outros baixam JSON
+          try {
+            const dados = await chamarBackend('carregarDados', [app.id], false);
+            const finalData = (dados !== null && dados !== undefined)
+              ? dados
+              : JSON.parse(JSON.stringify(app.dadosIniciais || {}));
+            await HUB_DB.set('appdata', app.id, {
+              data: finalData,
+              syncedAt: new Date().toISOString(),
+              dirty: false
+            });
+            ESTADO_HUB.cachedAppIds.add(app.id);
+          } catch (e) {}
+        }));
+
+        // 4. Envia fila de logs em segundo plano
+        enviarFilaDeLogs().catch(() => {});
+
+        ESTADO_HUB.syncedAt = new Date().toISOString();
+        await HUB_DB.set('meta', 'apps_synced_at', ESTADO_HUB.syncedAt);
+
+        renderizarMenu(erros);
+        atualizarStatusSync();
+        if (mostrarFeedback) {
+          haptic();
+          notificar('Apps e dados atualizados offline!');
+        }
+      } catch (err) {
+        atualizarStatusSync('Sem conexão • modo offline', 'pending');
+        if (Object.keys(window.APP_HUB.apps).length === 0) {
+          document.getElementById('menu-view').innerHTML = `
+            <div class="status-box" style="color:#b91c1c;">
+              Não foi possível conectar ao Drive.<br>
+              <small>${escaparHtml(err.message)}</small><br><br>
+              <button class="btn btn-primary" onclick="sincronizarTudo(true)">Tentar novamente</button>
+            </div>`;
+        } else if (mostrarFeedback) {
+          notificar('Sem internet — mantendo versão offline.');
+        }
+      } finally {
+        ESTADO_HUB.sincronizando = false;
+        if (btnHome) btnHome.classList.remove('spinning');
+      }
     }
 
-    function renderizarMenu(erros) {
+    function corGradiente(hex) {
+      return `linear-gradient(135deg, ${hex || '#2563eb'} 0%, ${hex || '#2563eb'}dd 100%)`;
+    }
+
+    function renderizarMenu(erros = []) {
       const menu = document.getElementById('menu-view');
       const lista = Object.values(window.APP_HUB.apps);
 
       if (lista.length === 0) {
         menu.innerHTML = `
           <div class="status-box">
-            <strong>Nenhum aplicativo encontrado ainda.</strong><br>
-            Coloque os arquivos <code>.js</code> dentro de <code>G:\\Meu Drive\\Aplicativo HTML\\apps\\</code> e clique em <strong>Atualizar</strong>.
+            <strong>Nenhum aplicativo carregado.</strong><br>
+            Toque em <strong>↻</strong> no topo para conectar ao Google Drive.
           </div>`;
         return;
       }
 
-      const categorias = ['Todas', ...new Set(lista.map(a => a.categoria || 'Geral'))];
-      let html = '';
+      // Ordem amigável: apps mais usados no dia a dia primeiro
+      const prioridade = [
+        'lista-compras', 'documentacao-familia', 'carros-familia',
+        'agenda-familia', 'calendario-colegio', 'materiais-escolares',
+        'financeiro-lite', 'placar-jogos'
+      ];
+      lista.sort((a, b) => {
+        const ia = prioridade.indexOf(a.id);
+        const ib = prioridade.indexOf(b.id);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
 
-      if (categorias.length > 2) {
-        html += '<div class="filter-bar">';
-        categorias.forEach(cat => {
-          const ativa = ESTADO_HUB.categoriaAtiva === cat ? 'active' : '';
-          html += `<button class="chip ${ativa}" onclick="selecionarCategoria('${escaparHtml(cat)}')">${escaparHtml(cat)}</button>`;
-        });
-        html += '</div>';
-      }
+      let html = `
+        <div class="section-label">
+          <span>Meus Apps</span>
+          <span>${lista.length} disponíveis</span>
+        </div>
+        <div class="app-grid">
+      `;
 
-      const filtrados = ESTADO_HUB.categoriaAtiva === 'Todas'
-        ? lista
-        : lista.filter(a => (a.categoria || 'Geral') === ESTADO_HUB.categoriaAtiva);
-
-      html += '<div class="grid">';
-      filtrados.forEach(app => {
+      lista.forEach(app => {
         const cor = app.cor || '#2563eb';
-        const meta = ESTADO_HUB.metaArquivos[app.id];
+        const isCached = ESTADO_HUB.cachedAppIds.has(app.id);
         html += `
-          <div class="app-card" onclick="abrirApp('${escaparHtml(app.id)}')">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div class="app-icon" style="background:${escaparHtml(cor)}">${escaparHtml(app.icone || '🧩')}</div>
-              <span class="app-meta">v${escaparHtml(app.versao || '1.0')}</span>
-            </div>
-            <h3>${escaparHtml(app.nome)}</h3>
-            <p>${escaparHtml(app.descricao || '')}</p>
-            <div class="app-meta">
-              <span>${escaparHtml(app.categoria || 'Geral')}</span>
-              <span>${meta ? formatarDataHora(meta.atualizadoEm).split(',')[0] : ''}</span>
-            </div>
+          <div class="app-tile" onclick="abrirApp('${escaparHtml(app.id)}')">
+            <div class="tile-glow" style="background:${escaparHtml(cor)};"></div>
+            ${isCached ? '<span class="tile-dot-cached" title="Salvo offline"></span>' : ''}
+            <div class="tile-icon" style="background:${corGradiente(escaparHtml(cor))};">${escaparHtml(app.icone || '🧩')}</div>
+            <div class="tile-name">${escaparHtml(app.nome)}</div>
           </div>`;
       });
+
       html += '</div>';
 
       if (erros && erros.length > 0) {
-        html += `<div class="status-box" style="margin-top:16px; color:#b91c1c; text-align:left;">
-          <strong>Erros ao carregar alguns arquivos .js:</strong><br>${erros.map(escaparHtml).join('<br>')}
-        </div>`;
+        html += `
+          <div class="status-box" style="margin-top:14px; color:#b91c1c; text-align:left; font-size:12px;">
+            <strong>Aviso ao carregar scripts:</strong><br>${erros.map(escaparHtml).join('<br>')}
+          </div>`;
       }
 
       menu.innerHTML = html;
     }
 
-    async function abrirApp(id) {
+    async function abrirApp(id, forcarOnline = false) {
       const app = window.APP_HUB.apps[id];
       if (!app) return;
+      haptic();
 
+      ESTADO_HUB.appAbertoId = id;
+      document.getElementById('home-hero').style.display = 'none';
       document.getElementById('menu-view').style.display = 'none';
       document.getElementById('logs-view').style.display = 'none';
-      document.getElementById('btn-voltar').style.display = 'inline-flex';
-      document.getElementById('btn-recarregar').style.display = 'none';
-      document.getElementById('header-title').textContent = `${app.icone || '🧩'} ${app.nome}`;
+
+      const topbar = document.getElementById('app-topbar');
+      topbar.classList.add('visible');
+      document.getElementById('topbar-title').textContent = `${app.icone || '🧩'} ${app.nome}`;
+      document.getElementById('btn-sync-app').style.display = 'inline-flex';
 
       const view = document.getElementById('app-view');
       view.style.display = 'block';
-      view.innerHTML = '<div class="status-box">Abrindo aplicativo...</div>';
 
-      registrarEventoLog(app.id, app.nome, 'abrir_app', `Abriu ${app.nome}`);
+      if (forcarOnline || !ESTADO_HUB.cachedAppIds.has(id)) {
+        view.innerHTML = '<div class="status-box">Carregando dados...</div>';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      enfileirarLog(app.id, app.nome, 'abrir_app', `Abriu ${app.nome}`);
 
       try {
-        const api = criarApiParaApp(app);
+        const api = criarApiParaApp(app, forcarOnline);
         await app.iniciar(view, api);
       } catch (e) {
-        view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao executar o app: ${escaparHtml(e.message)}</div>`;
+        view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao abrir app: ${escaparHtml(e.message)}</div>`;
+      }
+    }
+
+    async function sincronizarAppAtual() {
+      if (!ESTADO_HUB.appAbertoId) return;
+      const btn = document.getElementById('btn-sync-app');
+      btn.classList.add('spinning');
+      try {
+        await enviarPendenciasOffline();
+        await abrirApp(ESTADO_HUB.appAbertoId, true);
+        notificar('Atualizado do Drive!');
+      } finally {
+        btn.classList.remove('spinning');
       }
     }
 
     function voltarMenu() {
+      haptic();
+      closeSheet();
+      ESTADO_HUB.appAbertoId = null;
+      document.getElementById('app-topbar').classList.remove('visible');
       document.getElementById('app-view').style.display = 'none';
       document.getElementById('app-view').innerHTML = '';
       document.getElementById('logs-view').style.display = 'none';
+      document.getElementById('home-hero').style.display = 'block';
       document.getElementById('menu-view').style.display = 'block';
-      document.getElementById('btn-voltar').style.display = 'none';
-      document.getElementById('btn-recarregar').style.display = 'inline-flex';
-      document.getElementById('header-title').textContent = '🏠 Aplicativo da Família';
+      atualizarStatusSync();
+      renderizarMenu();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // ------------------------------------------------------------------------
-    // VISUALIZADOR DE LOGS DE USO POR USUÁRIO
-    // ------------------------------------------------------------------------
-
+    // ========================================================================
+    // LOGS (ESTILO LISTA MOBILE COMPACTA)
+    // ========================================================================
     let _dadosLogAtual = null;
     let _mesesDisponiveis = [];
 
     function abrirLogs() {
+      ESTADO_HUB.appAbertoId = null;
+      document.getElementById('home-hero').style.display = 'none';
       document.getElementById('menu-view').style.display = 'none';
       document.getElementById('app-view').style.display = 'none';
-      document.getElementById('btn-voltar').style.display = 'inline-flex';
-      document.getElementById('btn-recarregar').style.display = 'none';
-      document.getElementById('header-title').textContent = '📋 Registro de Uso (Logs)';
+      document.getElementById('app-topbar').classList.add('visible');
+      document.getElementById('topbar-title').textContent = '📋 Histórico de Uso';
+      document.getElementById('btn-sync-app').style.display = 'none';
 
       const view = document.getElementById('logs-view');
       view.style.display = 'block';
-      view.innerHTML = '<div class="status-box">Carregando histórico de uso...</div>';
+      view.innerHTML = '<div class="status-box">Conectando para ler logs...</div>';
 
-      chamarBackend('listarMesesDeLog', [], false)
-        .then(meses => {
-          _mesesDisponiveis = meses || [];
-          carregarLogsMes(_mesesDisponiveis[0] || '');
-        })
-        .catch(err => {
-          view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao carregar meses: ${escaparHtml(err.message)}</div>`;
-        });
+      enviarFilaDeLogs().finally(() => {
+        chamarBackend('listarMesesDeLog', [], false)
+          .then(meses => {
+            _mesesDisponiveis = meses || [];
+            carregarLogsMes(_mesesDisponiveis[0] || '');
+          })
+          .catch(err => {
+            view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Sem conexão para carregar logs.<br><small>${escaparHtml(err.message)}</small></div>`;
+          });
+      });
     }
 
     function carregarLogsMes(mes) {
       const view = document.getElementById('logs-view');
-      view.innerHTML = '<div class="status-box">Carregando logs...</div>';
-
+      view.innerHTML = '<div class="status-box">Carregando registros...</div>';
       chamarBackend('carregarLogs', [mes], false)
         .then(dados => {
           _dadosLogAtual = dados;
           renderizarTelaLogs();
         })
         .catch(err => {
-          view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao carregar logs: ${escaparHtml(err.message)}</div>`;
+          view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro: ${escaparHtml(err.message)}</div>`;
         });
     }
 
     function renderizarTelaLogs(filtroUsuario = 'Todos', filtroApp = 'Todos') {
       const view = document.getElementById('logs-view');
-      const dados = _dadosLogAtual || { mes: '', resumoPorUsuario: {}, registros: [] };
+      const dados = _dadosLogAtual || { mes: '', registros: [] };
       const registros = dados.registros || [];
-
       const usuarios = ['Todos', ...new Set(registros.map(r => r.usuario))];
       const apps = ['Todos', ...new Set(registros.map(r => r.appNome))];
-
-      const filtrados = registros.filter(r => {
-        const okUser = filtroUsuario === 'Todos' || r.usuario === filtroUsuario;
-        const okApp = filtroApp === 'Todos' || r.appNome === filtroApp;
-        return okUser && okApp;
-      });
-
-      const resumos = Object.entries(dados.resumoPorUsuario || {});
+      const filtrados = registros.filter(r =>
+        (filtroUsuario === 'Todos' || r.usuario === filtroUsuario) &&
+        (filtroApp === 'Todos' || r.appNome === filtroApp)
+      );
 
       view.innerHTML = `
         <div class="log-controls">
           <select id="log-mes" class="log-select">
-            ${_mesesDisponiveis.map(m => `<option value="${m}" ${m === dados.mes ? 'selected' : ''}>Mês: ${m}</option>`).join('')}
+            ${_mesesDisponiveis.map(m => `<option value="${m}" ${m === dados.mes ? 'selected' : ''}>${m}</option>`).join('')}
           </select>
           <select id="log-user" class="log-select">
-            ${usuarios.map(u => `<option value="${escaparHtml(u)}" ${u === filtroUsuario ? 'selected' : ''}>Usuário: ${escaparHtml(u)}</option>`).join('')}
+            ${usuarios.map(u => `<option value="${escaparHtml(u)}" ${u === filtroUsuario ? 'selected' : ''}>${escaparHtml(u)}</option>`).join('')}
           </select>
           <select id="log-app" class="log-select">
-            ${apps.map(a => `<option value="${escaparHtml(a)}" ${a === filtroApp ? 'selected' : ''}>App: ${escaparHtml(a)}</option>`).join('')}
+            ${apps.map(a => `<option value="${escaparHtml(a)}" ${a === filtroApp ? 'selected' : ''}>${escaparHtml(a)}</option>`).join('')}
           </select>
-          <button class="btn" onclick="carregarLogsMes('${dados.mes}')">↻ Atualizar</button>
         </div>
-
-        ${resumos.length > 0 ? `
-          <div class="summary-grid">
-            ${resumos.map(([nome, info]) => `
-              <div class="summary-card">
-                <h4>👤 ${escaparHtml(nome)}</h4>
-                <div>Ações no mês: <strong>${info.totalAcoes || 0}</strong></div>
-                <div>Último uso: ${formatarDataHora(info.ultimoAcesso)}</div>
-                <div>Apps: ${escaparHtml((info.appsUtilizados || []).join(', ') || 'Hub')}</div>
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
-
         ${filtrados.length === 0
-          ? '<div class="status-box">Nenhum registro encontrado para os filtros selecionados.</div>'
-          : `
-            <div class="log-table-wrap">
-              <table class="log-table">
-                <thead>
-                  <tr>
-                    <th>Data / Hora</th>
-                    <th>Usuário</th>
-                    <th>Aplicativo</th>
-                    <th>Ação</th>
-                    <th>Detalhes</th>
-                    <th>Dispositivo</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${filtrados.slice(0, 200).map(r => `
-                    <tr>
-                      <td style="white-space:nowrap;">${formatarDataHora(r.dataHora)}</td>
-                      <td><span class="badge badge-user">${escaparHtml(r.usuario)}</span></td>
-                      <td><span class="badge badge-app">${escaparHtml(r.appNome)}</span></td>
-                      <td><code>${escaparHtml(r.acao)}</code></td>
-                      <td>${escaparHtml(r.detalhes)}</td>
-                      <td>${escaparHtml(r.dispositivo)}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          `
+          ? '<div class="status-box">Nenhum registro encontrado.</div>'
+          : filtrados.slice(0, 80).map(r => `
+              <div class="log-card-item">
+                <div class="log-card-top">
+                  <span><span class="badge badge-user">${escaparHtml(r.usuario)}</span> <span class="badge badge-app">${escaparHtml(r.appNome)}</span></span>
+                  <span>${formatarDataHoraCurta(r.dataHora)}</span>
+                </div>
+                <div style="font-size:13px; color:#0f172a; font-weight:600;">${escaparHtml(r.detalhes || r.acao)}</div>
+              </div>
+            `).join('')
         }
       `;
 
       view.querySelector('#log-mes').addEventListener('change', (e) => carregarLogsMes(e.target.value));
-      view.querySelector('#log-user').addEventListener('change', (e) => {
-        renderizarTelaLogs(e.target.value, view.querySelector('#log-app').value);
-      });
-      view.querySelector('#log-app').addEventListener('change', (e) => {
-        renderizarTelaLogs(view.querySelector('#log-user').value, e.target.value);
-      });
+      view.querySelector('#log-user').addEventListener('change', (e) => renderizarTelaLogs(e.target.value, view.querySelector('#log-app').value));
+      view.querySelector('#log-app').addEventListener('change', (e) => renderizarTelaLogs(view.querySelector('#log-user').value, e.target.value));
     }
 
-    // ------------------------------------------------------------------------
-    // INICIALIZAÇÃO
-    // ------------------------------------------------------------------------
-
-    function iniciarSistema() {
+    // ========================================================================
+    // INICIALIZAÇÃO INSTANTÂNEA (OFFLINE-FIRST)
+    // ========================================================================
+    async function iniciarSistema() {
       atualizarBotaoUsuario();
 
-      chamarBackend('listarUsuarios', [], false)
-        .then(lista => {
-          ESTADO_HUB.usuariosConhecidos = Array.isArray(lista) ? lista : [];
-          if (!ESTADO_HUB.usuario) {
-            abrirModalUsuario(false);
-          } else {
-            registrarEventoLog('hub', 'Aplicativo da Família', 'acessar_hub', 'Acessou o Aplicativo da Família');
-          }
-        })
-        .catch(() => {
-          if (!ESTADO_HUB.usuario) abrirModalUsuario(false);
-        });
+      // Carrega estado salvo no aparelho (0ms, sem rede!)
+      const [bundle, syncedAt, users, pend, keys] = await Promise.all([
+        HUB_DB.get('meta', 'apps_bundle'),
+        HUB_DB.get('meta', 'apps_synced_at'),
+        HUB_DB.get('meta', 'usuarios'),
+        HUB_DB.get('meta', 'pending_saves'),
+        HUB_DB.getAllKeys('appdata')
+      ]);
 
-      carregarHub();
+      ESTADO_HUB.syncedAt = syncedAt;
+      ESTADO_HUB.usuariosConhecidos = Array.isArray(users) ? users : [];
+      ESTADO_HUB.pendingSaves = pend || {};
+      ESTADO_HUB.cachedAppIds = new Set(keys || []);
+
+      if (Array.isArray(bundle) && bundle.length > 0) {
+        const erros = registrarCodigosApps(bundle);
+        renderizarMenu(erros);
+        atualizarStatusSync();
+        if (!ESTADO_HUB.usuario) abrirSheetUsuario(false);
+      } else {
+        // Primeira abertura no celular: exibe skeleton e baixa tudo do Drive
+        document.getElementById('menu-view').innerHTML = `
+          <div class="section-label"><span>Carregando seus apps pela primeira vez...</span></div>
+          <div class="skel-grid">${'<div class="skel-card"></div>'.repeat(6)}</div>
+        `;
+        await sincronizarTudo(false);
+        if (!ESTADO_HUB.usuario) abrirSheetUsuario(false);
+      }
     }
 
     iniciarSistema();
