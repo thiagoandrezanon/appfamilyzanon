@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aplicativo da Família</title>
+
+  <!-- Configuração PWA (instalação na tela inicial em tela cheia) -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Família">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --success: #10b981;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-user {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .btn-install {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .app-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .app-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+    }
+    .app-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-card h3 { margin: 4px 0 0; font-size: 16px; }
+    .app-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; flex: 1; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      line-height: 1.5;
+    }
+
+    /* Logs */
+    .log-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .log-select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .summary-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .summary-card h4 { margin: 0 0 6px; font-size: 14px; }
+    .summary-card div { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .log-table-wrap { overflow-x: auto; }
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.log-table th, table.log-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.log-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge-user { background: #dbeafe; color: #1e40af; }
+    .badge-app { background: #dcfce7; color: #166534; }
+
+    /* Modal de Identificação */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 18px; }
+    .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .user-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .user-chip-btn {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .user-chip-btn:hover { background: #dbeafe; }
+    .modal-form { display: flex; gap: 8px; }
+    .modal-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 150;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <button id="btn-voltar" class="btn" style="display:none;" onclick="voltarMenu()">← Voltar</button>
+      <h1 id="header-title">🏠 Aplicativo da Família</h1>
+    </div>
+    <div class="header-actions">
+      <button id="btn-instalar" class="btn btn-install" style="display:none;" onclick="instalarPwa()">📲 Instalar</button>
+      <button id="btn-usuario" class="btn btn-user" onclick="abrirModalUsuario(true)">👤 Identificar-se</button>
+      <button id="btn-logs" class="btn" onclick="abrirLogs()">📋 Logs</button>
+      <button id="btn-recarregar" class="btn" onclick="carregarHub()">↻ Atualizar</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="menu-view"></div>
+    <div id="app-view" class="panel" style="display:none;"></div>
+    <div id="logs-view" class="panel" style="display:none;"></div>
+  </main>
+
+  <!-- Modal de Identificação de Usuário -->
+  <div id="user-modal" class="modal-backdrop">
+    <div class="modal">
+      <h2>Quem está usando?</h2>
+      <p>Seu nome será usado para registrar o histórico de uso nos aplicativos da família.</p>
+      <div id="user-chips" class="user-chips"></div>
+      <form id="user-form" class="modal-form">
+        <input id="user-input" class="modal-input" type="text" placeholder="Digite seu nome..." maxlength="40" required />
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    // ========================================================================
+    // PONTE HÍBRIDA (PWA hospedado, Apps Script ou arquivo HTML local)
+    // ========================================================================
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby8u3XO4N8sgQbZ4aDJdKpTNE5FrZwySGHsHimbyq3Mfa4XdFhPFcFKTsmz6oa1oWfY/exec';
+    const RODANDO_NO_APPS_SCRIPT = Boolean(window.google && window.google.script && window.google.script.run);
+
+    function chamarBackend(acao, args = [], usarPost = false) {
+      // 1. Quando aberto pela URL do Google Apps Script
+      if (RODANDO_NO_APPS_SCRIPT) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject)[acao](...args);
+        });
+      }
+
+      // 2. Quando aberto pelo PWA (GitHub Pages / Netlify) ou arquivo local
+      if (!WEB_APP_URL || WEB_APP_URL.includes('COLE_AQUI')) {
+        return Promise.reject(new Error('Configure a URL do Web App na variável WEB_APP_URL.'));
+      }
+
+      const requisicao = usarPost
+        ? fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ acao, args })
+          })
+        : fetch(`${WEB_APP_URL}?acao=${encodeURIComponent(acao)}&args=${encodeURIComponent(JSON.stringify(args))}`);
+
+      return requisicao.then(async (resp) => {
+        const texto = await resp.text();
+        let json;
+        try {
+          json = JSON.parse(texto);
+        } catch (e) {
+          throw new Error(
+            'O Apps Script retornou HTML em vez de JSON. Atualize o Código.gs no Apps Script e publique uma Nova Versão em Implantar > Gerenciar implantações.'
+          );
+        }
+        if (!json.ok) {
+          throw new Error(json.error || 'Erro desconhecido no Apps Script.');
+        }
+        return json.data;
+      });
+    }
+    window.chamarBackend = chamarBackend;
+
+    const STORAGE_USER_KEY = 'app_familia_usuario_atual';
+
+    const ESTADO_HUB = {
+      usuario: localStorage.getItem(STORAGE_USER_KEY) || '',
+      categoriaAtiva: 'Todas',
+      usuariosConhecidos: [],
+      metaArquivos: {}
+    };
+
+    window.APP_HUB = {
+      apps: {},
+      registrar(definicao) {
+        if (!definicao || !definicao.id) {
+          throw new Error("O app precisa ter um campo 'id'.");
+        }
+        this.apps[definicao.id] = definicao;
+      }
+    };
+
+    function detectarDispositivo() {
+      const ua = navigator.userAgent || '';
+      if (/tablet|ipad/i.test(ua)) return 'Tablet';
+      if (/mobile|android|iphone/i.test(ua)) return 'Celular';
+      return 'Computador';
+    }
+
+    function escaparHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatarDataHora(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('pt-BR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function notificar(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // ------------------------------------------------------------------------
+    // INSTALAÇÃO PWA (Service Worker + botão Instalar)
+    // ------------------------------------------------------------------------
+    let _promptInstalacao = null;
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !RODANDO_NO_APPS_SCRIPT) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      _promptInstalacao = e;
+      const btn = document.getElementById('btn-instalar');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      _promptInstalacao = null;
+      const btn = document.getElementById('btn-instalar');
+      if (btn) btn.style.display = 'none';
+      notificar('Aplicativo instalado na tela inicial!');
+    });
+
+    async function instalarPwa() {
+      if (!_promptInstalacao) return;
+      _promptInstalacao.prompt();
+      const escolha = await _promptInstalacao.userChoice;
+      if (escolha && escolha.outcome === 'accepted') {
+        _promptInstalacao = null;
+        document.getElementById('btn-instalar').style.display = 'none';
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // GESTÃO DE USUÁRIO E LOGS
+    // ------------------------------------------------------------------------
+
+    function atualizarBotaoUsuario() {
+      const btn = document.getElementById('btn-usuario');
+      btn.textContent = ESTADO_HUB.usuario ? `👤 ${ESTADO_HUB.usuario}` : '👤 Identificar-se';
+    }
+
+    function registrarEventoLog(appId, appNome, acao, detalhes) {
+      if (!ESTADO_HUB.usuario) return Promise.resolve();
+      return chamarBackend('registrarLog', [{
+        usuario: ESTADO_HUB.usuario,
+        appId: appId || 'hub',
+        appNome: appNome || 'Aplicativo da Família',
+        acao: acao || 'acesso',
+        detalhes: detalhes || '',
+        dispositivo: detectarDispositivo()
+      }], true).catch(() => {});
+    }
+
+    function abrirModalUsuario(permitirFechar) {
+      const modal = document.getElementById('user-modal');
+      const chips = document.getElementById('user-chips');
+      const input = document.getElementById('user-input');
+
+      chips.innerHTML = '';
+      ESTADO_HUB.usuariosConhecidos.forEach(nome => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'user-chip-btn';
+        b.textContent = nome;
+        b.onclick = () => definirUsuario(nome);
+        chips.appendChild(b);
+      });
+
+      input.value = '';
+      modal.classList.add('open');
+      modal.dataset.closable = permitirFechar ? '1' : '0';
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function definirUsuario(nome) {
+      const limpo = String(nome || '').trim();
+      if (!limpo) return;
+
+      const trocou = ESTADO_HUB.usuario && ESTADO_HUB.usuario !== limpo;
+      ESTADO_HUB.usuario = limpo;
+      localStorage.setItem(STORAGE_USER_KEY, limpo);
+      atualizarBotaoUsuario();
+
+      if (!ESTADO_HUB.usuariosConhecidos.some(u => u.toLowerCase() === limpo.toLowerCase())) {
+        ESTADO_HUB.usuariosConhecidos.push(limpo);
+      }
+
+      document.getElementById('user-modal').classList.remove('open');
+      notificar(`Olá, ${limpo}!`);
+      registrarEventoLog(
+        'hub',
+        'Aplicativo da Família',
+        trocou ? 'trocar_usuario' : 'acessar_hub',
+        trocou ? `Trocou usuário ativo para ${limpo}` : 'Abriu o Aplicativo da Família'
+      );
+    }
+
+    document.getElementById('user-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      definirUsuario(document.getElementById('user-input').value);
+    });
+
+    document.getElementById('user-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'user-modal' && e.target.dataset.closable === '1' && ESTADO_HUB.usuario) {
+        e.target.classList.remove('open');
+      }
+    });
+
+    // ------------------------------------------------------------------------
+    // API ENTREGUE PARA CADA APLICATIVO (.js)
+    // ------------------------------------------------------------------------
+
+    function criarApiParaApp(app) {
+      return {
+        get usuario() {
+          return ESTADO_HUB.usuario || 'Anônimo';
+        },
+        carregar() {
+          return chamarBackend('carregarDados', [app.id], false).then(dados => {
+            if (dados !== null && dados !== undefined) {
+              return dados;
+            }
+            return JSON.parse(JSON.stringify(app.dadosIniciais || {}));
+          });
+        },
+        salvar(novosDados, logInfo) {
+          const contexto = {
+            usuario: ESTADO_HUB.usuario || 'Anônimo',
+            appNome: app.nome,
+            acao: (logInfo && logInfo.acao) ? logInfo.acao : 'salvar_dados',
+            detalhes: (logInfo && logInfo.detalhes) ? logInfo.detalhes : 'Atualizou dados do aplicativo',
+            dispositivo: detectarDispositivo()
+          };
+          return chamarBackend('salvarDados', [app.id, novosDados, contexto], true);
+        },
+        registrarLog(acao, detalhes) {
+          return registrarEventoLog(app.id, app.nome, acao, detalhes);
+        },
+        notificar
+      };
+    }
+
+    // ------------------------------------------------------------------------
+    // CARREGAMENTO E NAVEGAÇÃO DO HUB
+    // ------------------------------------------------------------------------
+
+    function carregarHub() {
+      const menu = document.getElementById('menu-view');
+      menu.innerHTML = '<div class="status-box">Carregando aplicativos da pasta "Aplicativo HTML"...</div>';
+      window.APP_HUB.apps = {};
+      ESTADO_HUB.metaArquivos = {};
+
+      chamarBackend('listarApps', [], false)
+        .then(res => {
+          const arquivos = (res && res.apps) ? res.apps : [];
+          const erros = [];
+
+          arquivos.forEach(item => {
+            const idsAntes = new Set(Object.keys(window.APP_HUB.apps));
+            try {
+              new Function(item.codigo)();
+              Object.keys(window.APP_HUB.apps).forEach(id => {
+                if (!idsAntes.has(id)) {
+                  ESTADO_HUB.metaArquivos[id] = {
+                    arquivo: item.arquivo,
+                    atualizadoEm: item.atualizadoEm
+                  };
+                }
+              });
+            } catch (e) {
+              erros.push(`${item.arquivo}: ${e.message}`);
+            }
+          });
+
+          renderizarMenu(erros);
+        })
+        .catch(err => {
+          menu.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao conectar ao Drive:<br>${escaparHtml(err.message)}</div>`;
+        });
+    }
+
+    function selecionarCategoria(cat) {
+      ESTADO_HUB.categoriaAtiva = cat;
+      renderizarMenu([]);
+    }
+
+    function renderizarMenu(erros) {
+      const menu = document.getElementById('menu-view');
+      const lista = Object.values(window.APP_HUB.apps);
+
+      if (lista.length === 0) {
+        menu.innerHTML = `
+          <div class="status-box">
+            <strong>Nenhum aplicativo encontrado ainda.</strong><br>
+            Coloque os arquivos <code>.js</code> dentro de <code>G:\\Meu Drive\\Aplicativo HTML\\apps\\</code> e clique em <strong>Atualizar</strong>.
+          </div>`;
+        return;
+      }
+
+      const categorias = ['Todas', ...new Set(lista.map(a => a.categoria || 'Geral'))];
+      let html = '';
+
+      if (categorias.length > 2) {
+        html += '<div class="filter-bar">';
+        categorias.forEach(cat => {
+          const ativa = ESTADO_HUB.categoriaAtiva === cat ? 'active' : '';
+          html += `<button class="chip ${ativa}" onclick="selecionarCategoria('${escaparHtml(cat)}')">${escaparHtml(cat)}</button>`;
+        });
+        html += '</div>';
+      }
+
+      const filtrados = ESTADO_HUB.categoriaAtiva === 'Todas'
+        ? lista
+        : lista.filter(a => (a.categoria || 'Geral') === ESTADO_HUB.categoriaAtiva);
+
+      html += '<div class="grid">';
+      filtrados.forEach(app => {
+        const cor = app.cor || '#2563eb';
+        const meta = ESTADO_HUB.metaArquivos[app.id];
+        html += `
+          <div class="app-card" onclick="abrirApp('${escaparHtml(app.id)}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="app-icon" style="background:${escaparHtml(cor)}">${escaparHtml(app.icone || '🧩')}</div>
+              <span class="app-meta">v${escaparHtml(app.versao || '1.0')}</span>
+            </div>
+            <h3>${escaparHtml(app.nome)}</h3>
+            <p>${escaparHtml(app.descricao || '')}</p>
+            <div class="app-meta">
+              <span>${escaparHtml(app.categoria || 'Geral')}</span>
+              <span>${meta ? formatarDataHora(meta.atualizadoEm).split(',')[0] : ''}</span>
+            </div>
+          </div>`;
+      });
+      html += '</div>';
+
+      if (erros && erros.length > 0) {
+        html += `<div class="status-box" style="margin-top:16px; color:#b91c1c; text-align:left;">
+          <strong>Erros ao carregar alguns arquivos .js:</strong><br>${erros.map(escaparHtml).join('<br>')}
+        </div>`;
+      }
+
+      menu.innerHTML = html;
+    }
+
+    async function abrirApp(id) {
+      const app = window.APP_HUB.apps[id];
+      if (!app) return;
+
+      document.getElementById('menu-view').style.display = 'none';
+      document.getElementById('logs-view').style.display = 'none';
+      document.getElementById('btn-voltar').style.display = 'inline-flex';
+      document.getElementById('btn-recarregar').style.display = 'none';
+      document.getElementById('header-title').textContent = `${app.icone || '🧩'} ${app.nome}`;
+
+      const view = document.getElementById('app-view');
+      view.style.display = 'block';
+      view.innerHTML = '<div class="status-box">Abrindo aplicativo...</div>';
+
+      registrarEventoLog(app.id, app.nome, 'abrir_app', `Abriu ${app.nome}`);
+
+      try {
+        const api = criarApiParaApp(app);
+        await app.iniciar(view, api);
+      } catch (e) {
+        view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao executar o app: ${escaparHtml(e.message)}</div>`;
+      }
+    }
+
+    function voltarMenu() {
+      document.getElementById('app-view').style.display = 'none';
+      document.getElementById('app-view').innerHTML = '';
+      document.getElementById('logs-view').style.display = 'none';
+      document.getElementById('menu-view').style.display = 'block';
+      document.getElementById('btn-voltar').style.display = 'none';
+      document.getElementById('btn-recarregar').style.display = 'inline-flex';
+      document.getElementById('header-title').textContent = '🏠 Aplicativo da Família';
+    }
+
+    // ------------------------------------------------------------------------
+    // VISUALIZADOR DE LOGS DE USO POR USUÁRIO
+    // ------------------------------------------------------------------------
+
+    let _dadosLogAtual = null;
+    let _mesesDisponiveis = [];
+
+    function abrirLogs() {
+      document.getElementById('menu-view').style.display = 'none';
+      document.getElementById('app-view').style.display = 'none';
+      document.getElementById('btn-voltar').style.display = 'inline-flex';
+      document.getElementById('btn-recarregar').style.display = 'none';
+      document.getElementById('header-title').textContent = '📋 Registro de Uso (Logs)';
+
+      const view = document.getElementById('logs-view');
+      view.style.display = 'block';
+      view.innerHTML = '<div class="status-box">Carregando histórico de uso...</div>';
+
+      chamarBackend('listarMesesDeLog', [], false)
+        .then(meses => {
+          _mesesDisponiveis = meses || [];
+          carregarLogsMes(_mesesDisponiveis[0] || '');
+        })
+        .catch(err => {
+          view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao carregar meses: ${escaparHtml(err.message)}</div>`;
+        });
+    }
+
+    function carregarLogsMes(mes) {
+      const view = document.getElementById('logs-view');
+      view.innerHTML = '<div class="status-box">Carregando logs...</div>';
+
+      chamarBackend('carregarLogs', [mes], false)
+        .then(dados => {
+          _dadosLogAtual = dados;
+          renderizarTelaLogs();
+        })
+        .catch(err => {
+          view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao carregar logs: ${escaparHtml(err.message)}</div>`;
+        });
+    }
+
+    function renderizarTelaLogs(filtroUsuario = 'Todos', filtroApp = 'Todos') {
+      const view = document.getElementById('logs-view');
+      const dados = _dadosLogAtual || { mes: '', resumoPorUsuario: {}, registros: [] };
+      const registros = dados.registros || [];
+
+      const usuarios = ['Todos', ...new Set(registros.map(r => r.usuario))];
+      const apps = ['Todos', ...new Set(registros.map(r => r.appNome))];
+
+      const filtrados = registros.filter(r => {
+        const okUser = filtroUsuario === 'Todos' || r.usuario === filtroUsuario;
+        const okApp = filtroApp === 'Todos' || r.appNome === filtroApp;
+        return okUser && okApp;
+      });
+
+      const resumos = Object.entries(dados.resumoPorUsuario || {});
+
+      view.innerHTML = `
+        <div class="log-controls">
+          <select id="log-mes" class="log-select">
+            ${_mesesDisponiveis.map(m => `<option value="${m}" ${m === dados.mes ? 'selected' : ''}>Mês: ${m}</option>`).join('')}
+          </select>
+          <select id="log-user" class="log-select">
+            ${usuarios.map(u => `<option value="${escaparHtml(u)}" ${u === filtroUsuario ? 'selected' : ''}>Usuário: ${escaparHtml(u)}</option>`).join('')}
+          </select>
+          <select id="log-app" class="log-select">
+            ${apps.map(a => `<option value="${escaparHtml(a)}" ${a === filtroApp ? 'selected' : ''}>App: ${escaparHtml(a)}</option>`).join('')}
+          </select>
+          <button class="btn" onclick="carregarLogsMes('${dados.mes}')">↻ Atualizar</button>
+        </div>
+
+        ${resumos.length > 0 ? `
+          <div class="summary-grid">
+            ${resumos.map(([nome, info]) => `
+              <div class="summary-card">
+                <h4>👤 ${escaparHtml(nome)}</h4>
+                <div>Ações no mês: <strong>${info.totalAcoes || 0}</strong></div>
+                <div>Último uso: ${formatarDataHora(info.ultimoAcesso)}</div>
+                <div>Apps: ${escaparHtml((info.appsUtilizados || []).join(', ') || 'Hub')}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${filtrados.length === 0
+          ? '<div class="status-box">Nenhum registro encontrado para os filtros selecionados.</div>'
+          : `
+            <div class="log-table-wrap">
+              <table class="log-table">
+                <thead>
+                  <tr>
+                    <th>Data / Hora</th>
+                    <th>Usuário</th>
+                    <th>Aplicativo</th>
+                    <th>Ação</th>
+                    <th>Detalhes</th>
+                    <th>Dispositivo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtrados.slice(0, 200).map(r => `
+                    <tr>
+                      <td style="white-space:nowrap;">${formatarDataHora(r.dataHora)}</td>
+                      <td><span class="badge badge-user">${escaparHtml(r.usuario)}</span></td>
+                      <td><span class="badge badge-app">${escaparHtml(r.appNome)}</span></td>
+                      <td><code>${escaparHtml(r.acao)}</code></td>
+                      <td>${escaparHtml(r.detalhes)}</td>
+                      <td>${escaparHtml(r.dispositivo)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `
+        }
+      `;
+
+      view.querySelector('#log-mes').addEventListener('change', (e) => carregarLogsMes(e.target.value));
+      view.querySelector('#log-user').addEventListener('change', (e) => {
+        renderizarTelaLogs(e.target.value, view.querySelector('#log-app').value);
+      });
+      view.querySelector('#log-app').addEventListener('change', (e) => {
+        renderizarTelaLogs(view.querySelector('#log-user').value, e.target.value);
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // INICIALIZAÇÃO
+    // ------------------------------------------------------------------------
+
+    function iniciarSistema() {
+      atualizarBotaoUsuario();
+
+      chamarBackend('listarUsuarios', [], false)
+        .then(lista => {
+          ESTADO_HUB.usuariosConhecidos = Array.isArray(lista) ? lista : [];
+          if (!ESTADO_HUB.usuario) {
+            abrirModalUsuario(false);
+          } else {
+            registrarEventoLog('hub', 'Aplicativo da Família', 'acessar_hub', 'Acessou o Aplicativo da Família');
+          }
+        })
+        .catch(() => {
+          if (!ESTADO_HUB.usuario) abrirModalUsuario(false);
+        });
+
+      carregarHub();
+    }
+
+    iniciarSistema();
+  </script>
+</body>
+</html>
