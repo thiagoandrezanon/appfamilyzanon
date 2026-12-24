@@ -1,5 +1,5 @@
-// Service Worker v3 - Aplicativo da Família (Offline-First)
-const CACHE_NAME = 'app-familia-shell-v3';
+// Service Worker v4 - Aplicativo da Família (Offline-First + Auth + Padrão 3x3)
+const CACHE_NAME = 'app-familia-shell-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -32,7 +32,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Chamadas ao Google Apps Script / Drive passam direto (o cache de dados é gerenciado no IndexedDB pelo botão Atualizar)
   if (
     url.hostname.includes('script.google.com') ||
     url.hostname.includes('script.googleusercontent.com') ||
@@ -41,7 +40,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First com atualização em segundo plano (Stale-While-Revalidate) para abertura instantânea no celular
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)

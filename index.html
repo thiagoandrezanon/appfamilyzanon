@@ -26,16 +26,12 @@
       --border: rgba(15, 23, 42, 0.08);
       --primary: #2563eb;
       --primary-dark: #1e3a8a;
-      --primary-soft: #eff6ff;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.18);
+      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.2);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -54,6 +50,248 @@
       min-height: 100dvh;
       overscroll-behavior-y: contain;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== TELA DE LOGIN / CADASTRO ==================== */
+    .auth-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+      overflow-y: auto;
+      padding: calc(28px + var(--safe-top)) 18px calc(28px + var(--safe-bottom));
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-screen.open { display: flex; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 0.24s ease;
+    }
+    .auth-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .auth-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      margin-bottom: 10px;
+    }
+    .auth-logo-wrap h2 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.4px; }
+    .auth-logo-wrap p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .auth-field label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+    .auth-inp {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 15px;
+      outline: none;
+    }
+    .auth-inp:focus { border-color: var(--primary); background: #fff; }
+
+    .avatar-picker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 16px;
+      border: 1px dashed #cbd5e1;
+    }
+    .avatar-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .auth-err {
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .auth-master-tip {
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    /* ==================== OVERLAY PADRÃO DE DESBLOQUEIO 3x3 ==================== */
+    .pattern-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 290;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      touch-action: none;
+      user-select: none;
+    }
+    .pattern-overlay.open { display: flex; }
+
+    .pat-header {
+      text-align: center;
+      margin-bottom: 24px;
+      max-width: 320px;
+    }
+    .pat-icon { font-size: 36px; margin-bottom: 8px; }
+    .pat-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.3px; }
+    .pat-sub { font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.4; }
+    .pat-msg {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .pat-msg.err { color: #f87171; }
+
+    .pat-board {
+      position: relative;
+      width: 276px;
+      height: 276px;
+      touch-action: none;
+    }
+    .pat-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .pat-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+    }
+    .pat-dot-zone {
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .pat-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .pat-dot-zone.active .pat-dot {
+      transform: scale(1.25);
+      background: #22c55e;
+      border-color: #86efac;
+      box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.22), 0 0 18px rgba(34, 197, 94, 0.7);
+    }
+    .pat-dot-zone.error .pat-dot {
+      background: #ef4444;
+      border-color: #fca5a5;
+      box-shadow: 0 0 0 10px rgba(239, 68, 68, 0.24);
+    }
+
+    .pat-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pat-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* ==================== TOP APP BAR (SUB-TELAS) ==================== */
@@ -97,9 +335,7 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .icon-btn:active { transform: scale(0.92); background: #f1f5f9; }
-    .icon-btn.spinning svg, .icon-btn.spinning span {
-      animation: spin 0.8s linear infinite;
-    }
+    .icon-btn.spinning span { display: inline-block; animation: spin 0.8s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .topbar-title {
@@ -112,7 +348,7 @@
       color: var(--text);
     }
 
-    /* ==================== HOME HERO (ESTILO APP DE BANCO) ==================== */
+    /* ==================== HOME HERO ==================== */
     .home-hero {
       background: linear-gradient(145deg, #172554 0%, #1d4ed8 55%, #3b82f6 100%);
       color: #ffffff;
@@ -149,44 +385,48 @@
       align-items: center;
       gap: 10px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
-      padding: 6px 13px 6px 6px;
+      padding: 5px 13px 5px 5px;
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      max-width: 68%;
+      transition: transform 0.12s ease;
     }
-    .user-pill:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.22); }
+    .user-pill:active { transform: scale(0.96); }
 
     .user-avatar {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: linear-gradient(135deg, #60a5fa, #a78bfa);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 15px;
       color: #fff;
       text-transform: uppercase;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .user-greet {
       display: flex;
       flex-direction: column;
       text-align: left;
       line-height: 1.15;
+      min-width: 0;
     }
-    .user-greet small { font-size: 10px; opacity: 0.8; font-weight: 500; }
-    .user-greet strong { font-size: 14px; font-weight: 700; }
+    .user-greet small { font-size: 10px; opacity: 0.85; font-weight: 600; }
+    .user-greet strong {
+      font-size: 14px; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .hero-actions { display: flex; align-items: center; gap: 8px; }
 
     .hero-icon-btn {
       width: 38px;
@@ -200,9 +440,9 @@
       justify-content: center;
       cursor: pointer;
       font-size: 17px;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease;
     }
-    .hero-icon-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.26); }
+    .hero-icon-btn:active { transform: scale(0.92); }
     .hero-icon-btn.spinning span { display: inline-block; animation: spin 0.8s linear infinite; }
 
     .hero-status-bar {
@@ -221,19 +461,13 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       background: rgba(15, 23, 42, 0.22);
       padding: 5px 11px;
       border-radius: 999px;
       backdrop-filter: blur(6px);
     }
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
     .sync-dot.pending { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
     .sync-dot.syncing { background: #60a5fa; animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -248,7 +482,6 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
     }
 
     /* ==================== CONTAINER PRINCIPAL ==================== */
@@ -258,22 +491,9 @@
       padding: 0 0 calc(28px + var(--safe-bottom));
     }
 
-    #menu-view {
-      padding: 18px 14px 20px;
-      animation: fadeIn 0.22s ease;
-    }
-
-    #app-view {
-      display: none;
-      padding: 14px 14px 28px;
-      animation: fadeIn 0.2s ease;
-    }
-
-    #logs-view {
-      display: none;
-      padding: 14px;
-      animation: fadeIn 0.2s ease;
-    }
+    #menu-view { padding: 18px 14px 20px; animation: fadeIn 0.22s ease; }
+    #app-view { display: none; padding: 14px 14px 28px; animation: fadeIn 0.2s ease; }
+    #admin-view { display: none; padding: 14px; animation: fadeIn 0.2s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -292,18 +512,23 @@
       justify-content: space-between;
       align-items: center;
     }
+    .section-link {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
 
     .app-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-    @media (min-width: 560px) {
-      .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    }
-    @media (min-width: 780px) {
-      .app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
+    @media (min-width: 560px) { .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+    @media (min-width: 780px) { .app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .app-tile {
       background: var(--surface);
@@ -321,65 +546,26 @@
       transition: transform 0.14s cubic-bezier(.2,.8,.2,1), box-shadow 0.14s ease;
       user-select: none;
     }
-    .app-tile:active {
-      transform: scale(0.95);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
-    }
-    @media (hover: hover) {
-      .app-tile:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
-      }
-    }
-
+    .app-tile:active { transform: scale(0.95); }
     .tile-glow {
-      position: absolute;
-      top: -26px;
-      right: -26px;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      opacity: 0.12;
-      pointer-events: none;
+      position: absolute; top: -26px; right: -26px; width: 84px; height: 84px;
+      border-radius: 50%; opacity: 0.12; pointer-events: none;
     }
-
     .tile-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-      flex-shrink: 0;
+      width: 50px; height: 50px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: #fff; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
     }
-
     .tile-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
+      font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.25;
       letter-spacing: -0.2px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
-
     .tile-dot-cached {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      opacity: 0.7;
+      position: absolute; top: 12px; right: 12px; width: 7px; height: 7px;
+      border-radius: 50%; background: #10b981; opacity: 0.72;
     }
 
-    /* ==================== BOTÕES BASE (USADOS PELOS APPS) ==================== */
+    /* ==================== BOTÕES BASE ==================== */
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -393,7 +579,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary {
@@ -402,20 +588,11 @@
       border: none;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
     }
-    .btn-soft {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: none;
-    }
-    .btn-danger {
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
+    .btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
 
     .status-box {
       text-align: center;
-      padding: 32px 18px;
+      padding: 30px 18px;
       color: var(--muted);
       background: var(--surface);
       border-radius: 20px;
@@ -424,251 +601,219 @@
       line-height: 1.5;
     }
 
-    /* ==================== BOTTOM SHEET NATIVO (GLOBAL) ==================== */
+    /* ==================== BOTTOM SHEET NATIVO ==================== */
     .sheet-backdrop {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
       z-index: 200;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
     .sheet-panel {
       background: var(--surface);
-      width: 100%;
-      max-width: 560px;
-      max-height: 88dvh;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
+      width: 100%; max-width: 560px; max-height: 88dvh;
+      border-top-left-radius: 26px; border-top-right-radius: 26px;
       box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       transform: translateY(100%);
       transition: transform 0.28s cubic-bezier(.16, 1, .3, 1);
       padding-bottom: calc(16px + var(--safe-bottom));
     }
-    .sheet-backdrop.open .sheet-panel {
-      transform: translateY(0);
-    }
-
-    .sheet-handle-wrap {
-      padding: 10px 0 4px;
-      display: flex;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .sheet-handle {
-      width: 42px;
-      height: 5px;
-      border-radius: 999px;
-      background: #cbd5e1;
-    }
-
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+    .sheet-handle-wrap { padding: 10px 0 4px; display: flex; justify-content: center; cursor: pointer; }
+    .sheet-handle { width: 42px; height: 5px; border-radius: 999px; background: #cbd5e1; }
     .sheet-head {
-      padding: 8px 20px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 8px 20px 12px; display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border);
     }
-    .sheet-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.2px;
-    }
-    .sheet-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .sheet-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); }
+    .sheet-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .sheet-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: #f1f5f9; color: #475569; font-size: 16px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .sheet-body {
-      padding: 16px 20px 10px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .sheet-body { padding: 16px 20px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
-    /* ==================== MENU DISCRETO (⋮) ==================== */
-    .menu-action-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    /* ==================== MENU & CARDS AUXILIARES ==================== */
+    .menu-action-list { display: flex; flex-direction: column; gap: 8px; }
     .menu-action-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+      border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; text-align: left;
     }
     .menu-action-item:active { transform: scale(0.98); background: #eff6ff; }
     .menu-action-item small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .menu-action-item.admin-highlight {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border-color: #c7d2fe;
+      color: #1e3a8a;
+    }
 
-    /* ==================== MODAL USUÁRIO ==================== */
-    .user-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 12px; border-radius: 14px; border: 1px solid var(--border);
+      background: #fff; margin-bottom: 8px;
     }
-    .user-chip-btn {
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal-form { display: flex; gap: 8px; }
-    .modal-input {
-      flex: 1;
-      padding: 11px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 15px;
-      outline: none;
-    }
-    .modal-input:focus { border-color: var(--primary); }
+    .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
 
-    /* ==================== LOGS COMPACTOS ==================== */
-    .log-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+    /* ==================== PAINEL ADMIN & TICKETS ==================== */
+    .seg-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: #e2e8f0; padding: 4px; border-radius: 14px; margin-bottom: 14px;
     }
-    .log-select {
-      flex: 1;
-      min-width: 110px;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      font-size: 13px;
-      font-weight: 600;
+    .seg-tab {
+      border: none; background: transparent; color: #475569; padding: 9px 6px;
+      border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .log-card-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
-      margin-bottom: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-    .log-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .badge-user { background: #dbeafe; color: #1e40af; }
-    .badge-app { background: #dcfce7; color: #166534; }
+    .seg-tab.active { background: #fff; color: #0f172a; box-shadow: 0 2px 6px rgba(15,23,42,.08); }
 
-    /* ==================== TOAST FLUTUANTE ==================== */
+    .adm-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow-sm);
+    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .b-novo { background: #fef2f2; color: #dc2626; }
+    .b-analise { background: #fffbeb; color: #d97706; }
+    .b-resolvido { background: #dcfce7; color: #15803d; }
+    .b-bug { background: #fee2e2; color: #991b1b; }
+    .b-melhoria { background: #e0f2fe; color: #0369a1; }
+    .b-master { background: #ede9fe; color: #6d28d9; }
+    .b-user { background: #dbeafe; color: #1e40af; }
+    .b-app { background: #dcfce7; color: #166534; }
+
     #toast {
-      position: fixed;
-      bottom: calc(22px + var(--safe-bottom));
-      left: 50%;
+      position: fixed; bottom: calc(22px + var(--safe-bottom)); left: 50%;
       transform: translate(-50%, 16px);
-      background: rgba(15, 23, 42, 0.94);
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 300;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
-      max-width: 88vw;
-      text-align: center;
+      background: rgba(15, 23, 42, 0.94); color: #fff;
+      padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 320; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28); max-width: 88vw; text-align: center;
     }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Skeleton de carregamento inicial */
-    .skel-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .skel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .skel-card {
-      height: 112px;
-      border-radius: 22px;
+      height: 112px; border-radius: 22px;
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
+      background-size: 200% 100%; animation: shimmer 1.2s infinite;
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   </style>
 </head>
 <body>
 
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img src="./icon-192.png" class="auth-logo" alt="Família Zanon" onerror="this.style.display='none'" />
+        <h2>Família Zanon</h2>
+        <p id="auth-subtitle">Entre com seu usuário e senha</p>
+      </div>
+
+      <div id="auth-master-tip" class="auth-master-tip" style="display:none;">
+        🛡️ <strong>Primeiro acesso do sistema:</strong> a primeira conta criada agora será automaticamente o <strong>Administrador Master</strong>.
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login" onclick="alternarAbaAuth('login')">Entrar</button>
+        <button type="button" class="auth-tab" id="tab-cadastro" onclick="alternarAbaAuth('cadastro')">Criar Conta</button>
+      </div>
+
+      <div id="auth-err" class="auth-err"></div>
+
+      <!-- FORM LOGIN -->
+      <form id="form-login">
+        <div class="auth-field">
+          <label>Usuário (login)</label>
+          <input id="login-user" class="auth-inp" type="text" placeholder="Ex: thiago" autocomplete="username" required />
+        </div>
+        <div class="auth-field">
+          <label>Senha</label>
+          <input id="login-pass" class="auth-inp" type="password" placeholder="Sua senha" autocomplete="current-password" required />
+        </div>
+        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width:100%; padding:13px; font-size:15px; margin-top:4px;">Entrar no App</button>
+      </form>
+
+      <!-- FORM CADASTRO -->
+      <form id="form-cadastro" style="display:none;">
+        <div class="avatar-picker">
+          <div class="avatar-preview" id="cad-avatar-prev">?</div>
+          <div style="flex:1;">
+            <div style="font-size:13px; font-weight:800; color:#0f172a;">Foto de perfil (opcional)</div>
+            <div style="font-size:11px; color:#64748b; margin-bottom:6px;">Aparece no topo do seu app</div>
+            <label class="btn" style="padding:6px 10px; font-size:12px;">
+              📷 Escolher Foto
+              <input id="cad-foto-inp" type="file" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label>Seu Nome</label>
+          <input id="cad-nome" class="auth-inp" type="text" placeholder="Ex: Thiago Zanon" required />
+        </div>
+        <div class="auth-field">
+          <label>Usuário para login (sem espaços)</label>
+          <input id="cad-user" class="auth-inp" type="text" placeholder="Ex: thiago" autocomplete="username" required />
+        </div>
+        <div class="auth-field">
+          <label>Criar Senha (mín. 4 dígitos)</label>
+          <input id="cad-pass" class="auth-inp" type="password" placeholder="••••••" autocomplete="new-password" minlength="4" required />
+        </div>
+        <button type="submit" id="btn-cad-submit" class="btn btn-primary" style="width:100%; padding:13px; font-size:15px; margin-top:4px;">Criar Conta e Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OVERLAY PADRÃO DE DESBLOQUEIO 3x3 -->
+  <div id="pattern-overlay" class="pattern-overlay">
+    <div class="pat-header">
+      <div class="pat-icon" id="pat-icon">🔐</div>
+      <h3 class="pat-title" id="pat-title">Desenhe o Padrão</h3>
+      <p class="pat-sub" id="pat-sub">Ligue pelo menos 4 pontos para desbloquear</p>
+      <div class="pat-msg" id="pat-msg"></div>
+    </div>
+
+    <div class="pat-board" id="pat-board">
+      <svg class="pat-svg" id="pat-svg" viewBox="0 0 276 276"></svg>
+      <div class="pat-grid" id="pat-grid">
+        <div class="pat-dot-zone" data-idx="1"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="2"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="3"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="4"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="5"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="6"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="7"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="8"><div class="pat-dot"></div></div>
+        <div class="pat-dot-zone" data-idx="9"><div class="pat-dot"></div></div>
+      </div>
+    </div>
+
+    <div class="pat-footer">
+      <button type="button" class="pat-btn" id="pat-cancel">Cancelar</button>
+      <button type="button" class="pat-btn" id="pat-alt-btn" style="display:none;"></button>
+    </div>
+  </div>
+
   <!-- HERO DA TELA INICIAL -->
   <section id="home-hero" class="home-hero">
     <div class="hero-row">
-      <button id="btn-usuario" class="user-pill" onclick="abrirSheetUsuario(true)">
+      <button id="btn-usuario" class="user-pill" onclick="abrirPerfilUsuario()">
         <span id="user-avatar" class="user-avatar">?</span>
         <span class="user-greet">
-          <small>Família Zanon</small>
-          <strong id="user-name-label">Identificar-se</strong>
+          <small id="user-role-tag">Família Zanon</small>
+          <strong id="user-name-label">Carregando...</strong>
         </span>
       </button>
 
       <div class="hero-actions">
-        <button id="btn-sync-home" class="hero-icon-btn" onclick="sincronizarTudo(true)" title="Atualizar do Google Drive">
+        <button id="btn-sync-home" class="hero-icon-btn" onclick="sincronizarTudo(true)" title="Atualizar do Drive">
           <span>↻</span>
         </button>
-        <button class="hero-icon-btn" onclick="abrirMenuOpcoes()" title="Mais opções">
+        <button class="hero-icon-btn" onclick="abrirMenuOpcoes()" title="Opções">
           <span>⋮</span>
         </button>
       </div>
@@ -683,13 +828,13 @@
     </div>
   </section>
 
-  <!-- TOPBAR COMPACTA DENTRO DOS APPS / LOGS -->
+  <!-- TOPBAR COMPACTA DENTRO DOS APPS / ADMIN -->
   <header id="app-topbar" class="app-topbar">
     <div class="topbar-left">
       <button class="icon-btn" onclick="voltarMenu()" title="Voltar">←</button>
       <div id="topbar-title" class="topbar-title">Aplicativo</div>
     </div>
-    <button id="btn-sync-app" class="icon-btn" onclick="sincronizarAppAtual()" title="Atualizar dados do Drive">
+    <button id="btn-sync-app" class="icon-btn" onclick="sincronizarAppAtual()" title="Atualizar dados">
       <span>↻</span>
     </button>
   </header>
@@ -697,12 +842,12 @@
   <main>
     <div id="menu-view"></div>
     <div id="app-view"></div>
-    <div id="logs-view"></div>
+    <div id="admin-view"></div>
   </main>
 
   <!-- BOTTOM SHEET NATIVO REUTILIZÁVEL -->
   <div id="global-sheet" class="sheet-backdrop">
-    <div class="sheet-panel" id="global-sheet-panel">
+    <div class="sheet-panel">
       <div class="sheet-handle-wrap" id="global-sheet-handle"><div class="sheet-handle"></div></div>
       <div class="sheet-head">
         <div>
@@ -719,20 +864,19 @@
 
   <script>
     // ========================================================================
-    // CONFIGURAÇÃO DO BACKEND (Google Apps Script)
+    // CONFIGURAÇÃO DO BACKEND & PWA
     // ========================================================================
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby8u3XO4N8sgQbZ4aDJdKpTNE5FrZwySGHsHimbyq3Mfa4XdFhPFcFKTsmz6oa1oWfY/exec';
+    const PUBLIC_APP_URL = 'https://thiagoandrezanon.github.io/appfamilyzanon/';
     const RODANDO_NO_APPS_SCRIPT = Boolean(window.google && window.google.script && window.google.script.run);
-    const STORAGE_USER_KEY = 'app_familia_usuario_atual';
+    const STORAGE_SESSION_KEY = 'app_familia_sessao_v4';
 
-    // Registro do Service Worker (casca PWA offline)
     if ('serviceWorker' in navigator && !RODANDO_NO_APPS_SCRIPT && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Botão Instalar PWA
     let _deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -749,7 +893,7 @@
     });
 
     // ========================================================================
-    // MOTOR OFFLINE (IndexedDB — guarda apps .js, dados .json e fila offline)
+    // MOTOR OFFLINE (IndexedDB)
     // ========================================================================
     const HUB_DB = (() => {
       const DB_NAME = 'AppFamiliaOfflineDB';
@@ -758,11 +902,8 @@
 
       function open() {
         if (_dbPromise) return _dbPromise;
-        _dbPromise = new Promise((resolve, reject) => {
-          if (!('indexedDB' in window)) {
-            resolve(null);
-            return;
-          }
+        _dbPromise = new Promise((resolve) => {
+          if (!('indexedDB' in window)) { resolve(null); return; }
           const req = indexedDB.open(DB_NAME, DB_VERSION);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
@@ -824,18 +965,15 @@
     })();
 
     // ========================================================================
-    // PONTE COM GOOGLE APPS SCRIPT
+    // PONTE COM APPS SCRIPT
     // ========================================================================
     function chamarBackend(acao, args = [], usarPost = false) {
       if (RODANDO_NO_APPS_SCRIPT) {
         return new Promise((resolve, reject) => {
-          google.script.run
-            .withSuccessHandler(resolve)
-            .withFailureHandler(reject)[acao](...args);
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[acao](...args);
         });
       }
-
-      const requisicao = usarPost
+      const req = usarPost
         ? fetch(WEB_APP_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -843,14 +981,10 @@
           })
         : fetch(`${WEB_APP_URL}?acao=${encodeURIComponent(acao)}&args=${encodeURIComponent(JSON.stringify(args))}`);
 
-      return requisicao.then(async (resp) => {
+      return req.then(async (resp) => {
         const texto = await resp.text();
         let json;
-        try {
-          json = JSON.parse(texto);
-        } catch (e) {
-          throw new Error('Resposta inválida do Apps Script.');
-        }
+        try { json = JSON.parse(texto); } catch (e) { throw new Error('Atualize o Código.gs para a v4 e publique uma Nova Versão.'); }
         if (!json.ok) throw new Error(json.error || 'Erro no servidor.');
         return json.data;
       });
@@ -858,17 +992,32 @@
     window.chamarBackend = chamarBackend;
 
     // ========================================================================
-    // ESTADO GLOBAL & HELPERS DE UI (BOTTOM SHEET, COPY, HAPTIC, TOAST)
+    // ESTADO GLOBAL, HASH, FOTO COMPRIMIDA, HAPTIC & BOTTOM SHEET
     // ========================================================================
+    function carregarSessaoLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function salvarSessaoLocal(sessao) {
+      if (!sessao) {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+        return;
+      }
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(sessao));
+    }
+
     const ESTADO_HUB = {
-      usuario: localStorage.getItem(STORAGE_USER_KEY) || '',
-      usuariosConhecidos: [],
+      sessao: carregarSessaoLocal(), // { token, usuario: { id, login, nome, role, foto, ocultos, hubLockAtivo, padraoHash } }
       metaArquivos: {},
       appAbertoId: null,
       cachedAppIds: new Set(),
       pendingSaves: {},
       syncedAt: null,
-      sincronizando: false
+      sincronizando: false,
+      desbloqueadoNaSessao: false
     };
 
     window.APP_HUB = {
@@ -879,16 +1028,13 @@
       }
     };
 
-    function haptic() {
-      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    function haptic(ms = 10) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
     }
 
     function escaparHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function notificar(msg) {
@@ -896,13 +1042,52 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    async function hashTexto(str) {
+      const txt = 'FZ_V4::' + String(str || '');
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback simples caso aberto fora de HTTPS
+      let h = 2166136261;
+      for (let i = 0; i < txt.length; i++) {
+        h ^= txt.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    function comprimirFoto(file, maxSize = 180) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            canvas.width = maxSize;
+            canvas.height = maxSize;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     function copiarTextoGlobal(texto, rotulo) {
       if (!texto) return;
       haptic();
-      const ok = () => notificar(`${rotulo || 'Copiado'} copiado!`);
+      const ok = () => notificar(`${rotulo || 'Texto'} copiado!`);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(texto).then(ok).catch(() => fallbackCopy(texto, ok));
       } else {
@@ -913,15 +1098,14 @@
     function fallbackCopy(texto, cb) {
       const ta = document.createElement('textarea');
       ta.value = texto;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
+      ta.style.cssText = 'position:fixed;opacity:0;';
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); cb(); } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    // Bottom Sheet Controller
+    // Bottom Sheet
     let _sheetClosable = true;
     const sheetEl = document.getElementById('global-sheet');
     const sheetTitleEl = document.getElementById('global-sheet-title');
@@ -940,22 +1124,229 @@
       if (typeof onReady === 'function') onReady(sheetBodyEl);
     }
 
-    function closeSheet() {
-      sheetEl.classList.remove('open');
-    }
-
+    function closeSheet() { sheetEl.classList.remove('open'); }
     sheetCloseBtn.addEventListener('click', () => { if (_sheetClosable) closeSheet(); });
     document.getElementById('global-sheet-handle').addEventListener('click', () => { if (_sheetClosable) closeSheet(); });
-    sheetEl.addEventListener('click', (e) => {
-      if (e.target === sheetEl && _sheetClosable) closeSheet();
-    });
+    sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl && _sheetClosable) closeSheet(); });
+
+    // ========================================================================
+    // COMPONENTE GLOBAL: PADRÃO DE DESBLOQUEIO 3x3 (TOQUE & ARRASTE)
+    // ========================================================================
+    const PAT_CENTERS = {
+      1: [46, 46],   2: [138, 46],  3: [230, 46],
+      4: [46, 138],  5: [138, 138], 6: [230, 138],
+      7: [46, 230],  8: [138, 230], 9: [230, 230]
+    };
+
+    function openPatternLock({
+      title = 'Desenhe o Padrão',
+      subtitle = 'Ligue pelo menos 4 pontos',
+      icon = '🔐',
+      cancellable = true,
+      altText = '',
+      onAlt = null,
+      validate = null // async (seqStr) => { ok, msg }
+    }) {
+      return new Promise((resolve) => {
+        const overlay = document.getElementById('pattern-overlay');
+        const svg = document.getElementById('pat-svg');
+        const board = document.getElementById('pat-board');
+        const zones = Array.from(document.querySelectorAll('.pat-dot-zone'));
+        const msgEl = document.getElementById('pat-msg');
+        const btnCancel = document.getElementById('pat-cancel');
+        const btnAlt = document.getElementById('pat-alt-btn');
+
+        document.getElementById('pat-icon').textContent = icon;
+        document.getElementById('pat-title').textContent = title;
+        document.getElementById('pat-sub').textContent = subtitle;
+        msgEl.textContent = '';
+        msgEl.className = 'pat-msg';
+        btnCancel.style.display = cancellable ? 'inline-flex' : 'none';
+        if (altText && typeof onAlt === 'function') {
+          btnAlt.textContent = altText;
+          btnAlt.style.display = 'inline-flex';
+        } else {
+          btnAlt.style.display = 'none';
+        }
+
+        let drawing = false;
+        let seq = [];
+        let cursorPt = null;
+        let isErr = false;
+
+        function desenharSvg() {
+          const stroke = isErr ? '#ef4444' : '#22c55e';
+          let lines = '';
+          for (let i = 0; i < seq.length - 1; i++) {
+            const p1 = PAT_CENTERS[seq[i]];
+            const p2 = PAT_CENTERS[seq[i + 1]];
+            lines += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${stroke}" stroke-width="6" stroke-linecap="round" opacity="0.85" />`;
+          }
+          if (drawing && seq.length > 0 && cursorPt) {
+            const last = PAT_CENTERS[seq[seq.length - 1]];
+            lines += `<line x1="${last[0]}" y1="${last[1]}" x2="${cursorPt[0]}" y2="${cursorPt[1]}" stroke="${stroke}" stroke-width="5" stroke-linecap="round" opacity="0.55" />`;
+          }
+          svg.innerHTML = lines;
+          zones.forEach(z => {
+            const idx = Number(z.dataset.idx);
+            const active = seq.includes(idx);
+            z.classList.toggle('active', active && !isErr);
+            z.classList.toggle('error', active && isErr);
+          });
+        }
+
+        function limpar(delay = 0) {
+          setTimeout(() => {
+            seq = [];
+            cursorPt = null;
+            isErr = false;
+            desenharSvg();
+          }, delay);
+        }
+
+        function hitTest(clientX, clientY) {
+          const rect = board.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * 276;
+          const y = ((clientY - rect.top) / rect.height) * 276;
+          cursorPt = [x, y];
+          for (let k = 1; k <= 9; k++) {
+            const [cx, cy] = PAT_CENTERS[k];
+            const dist = Math.hypot(x - cx, y - cy);
+            if (dist <= 30 && !seq.includes(k)) {
+              // Auto-conecta ponto intermediário se pular linha reta (igual Android)
+              if (seq.length > 0) {
+                const prev = seq[seq.length - 1];
+                const [px, py] = PAT_CENTERS[prev];
+                const mx = (px + cx) / 2;
+                const my = (py + cy) / 2;
+                for (let mid = 1; mid <= 9; mid++) {
+                  if (!seq.includes(mid) && PAT_CENTERS[mid][0] === mx && PAT_CENTERS[mid][1] === my) {
+                    seq.push(mid);
+                  }
+                }
+              }
+              seq.push(k);
+              haptic(14);
+            }
+          }
+          desenharSvg();
+        }
+
+        function onDown(e) {
+          e.preventDefault();
+          drawing = true;
+          isErr = false;
+          seq = [];
+          msgEl.textContent = '';
+          const pt = e.touches ? e.touches[0] : e;
+          hitTest(pt.clientX, pt.clientY);
+        }
+
+        function onMove(e) {
+          if (!drawing) return;
+          e.preventDefault();
+          const pt = e.touches ? e.touches[0] : e;
+          hitTest(pt.clientX, pt.clientY);
+        }
+
+        async function onUp() {
+          if (!drawing) return;
+          drawing = false;
+          cursorPt = null;
+          desenharSvg();
+
+          if (seq.length < 4) {
+            isErr = true;
+            msgEl.textContent = 'Conecte pelo menos 4 pontos';
+            msgEl.className = 'pat-msg err';
+            desenharSvg();
+            haptic(40);
+            limpar(650);
+            return;
+          }
+
+          const seqStr = seq.join('-');
+          if (typeof validate === 'function') {
+            const res = await validate(seqStr);
+            if (res && res.ok) {
+              fecharOverlay();
+              resolve(seqStr);
+            } else {
+              isErr = true;
+              msgEl.textContent = (res && res.msg) ? res.msg : 'Padrão incorreto. Tente novamente.';
+              msgEl.className = 'pat-msg err';
+              desenharSvg();
+              haptic(60);
+              limpar(700);
+            }
+          } else {
+            fecharOverlay();
+            resolve(seqStr);
+          }
+        }
+
+        function fecharOverlay() {
+          overlay.classList.remove('open');
+          board.removeEventListener('pointerdown', onDown);
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          board.removeEventListener('touchstart', onDown);
+          window.removeEventListener('touchmove', onMove);
+          window.removeEventListener('touchend', onUp);
+          btnCancel.onclick = null;
+          btnAlt.onclick = null;
+        }
+
+        btnCancel.onclick = () => { fecharOverlay(); resolve(null); };
+        btnAlt.onclick = () => { fecharOverlay(); resolve(null); onAlt(); };
+
+        board.addEventListener('pointerdown', onDown);
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        board.addEventListener('touchstart', onDown, { passive: false });
+        window.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onUp);
+
+        limpar(0);
+        overlay.classList.add('open');
+      });
+    }
+
+    async function configurarNovoPadraoUsuario(titulo = 'Criar Padrão 3×3') {
+      const p1 = await openPatternLock({
+        title: titulo,
+        subtitle: 'Desenhe um padrão ligando pelo menos 4 pontos'
+      });
+      if (!p1) return null;
+
+      const p2 = await openPatternLock({
+        title: 'Confirme o Padrão',
+        subtitle: 'Desenhe o mesmo padrão novamente para salvar',
+        validate: async (seq) => seq === p1 ? { ok: true } : { ok: false, msg: 'Padrão diferente! Tente de novo.' }
+      });
+      if (!p2) return null;
+
+      const h = await hashTexto(p2);
+      if (ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario) {
+        ESTADO_HUB.sessao.usuario.padraoHash = h;
+        ESTADO_HUB.sessao.usuario.temPadrao = true;
+        salvarSessaoLocal(ESTADO_HUB.sessao);
+        chamarBackend('authAtualizarPerfil', [{ token: ESTADO_HUB.sessao.token, padraoHash: h }], true).catch(() => {});
+      }
+      notificar('Padrão 3×3 salvo!');
+      return h;
+    }
 
     window.APP_UI = {
       openSheet,
       closeSheet,
       copy: copiarTextoGlobal,
       toast: notificar,
-      haptic
+      haptic,
+      hash: hashTexto,
+      openPatternLock,
+      configurarNovoPadraoUsuario,
+      getUsuarioPerfil: () => ESTADO_HUB.sessao ? ESTADO_HUB.sessao.usuario : null
     };
 
     function detectarDispositivo() {
@@ -972,8 +1363,7 @@
       const hoje = new Date();
       const mesmoDia = d.getDate() === hoje.getDate() && d.getMonth() === hoje.getMonth() && d.getFullYear() === hoje.getFullYear();
       const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      if (mesmoDia) return `hoje ${hora}`;
-      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${hora}`;
+      return mesmoDia ? `hoje ${hora}` : `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${hora}`;
     }
 
     function atualizarStatusSync(textoOverride, tipo = 'ok') {
@@ -981,14 +1371,11 @@
       const lbl = document.getElementById('sync-label');
       if (!dot || !lbl) return;
       dot.className = 'sync-dot' + (tipo === 'syncing' ? ' syncing' : tipo === 'pending' ? ' pending' : '');
-      if (textoOverride) {
-        lbl.textContent = textoOverride;
-        return;
-      }
+      if (textoOverride) { lbl.textContent = textoOverride; return; }
       const pendCount = Object.keys(ESTADO_HUB.pendingSaves || {}).length;
       if (pendCount > 0) {
         dot.className = 'sync-dot pending';
-        lbl.textContent = `${pendCount} alteração(ões) offline • toque ↻`;
+        lbl.textContent = `${pendCount} pendente(s) offline • toque ↻`;
       } else if (ESTADO_HUB.syncedAt) {
         lbl.textContent = `Offline pronto • sync ${formatarDataHoraCurta(ESTADO_HUB.syncedAt)}`;
       } else {
@@ -997,136 +1384,434 @@
     }
 
     // ========================================================================
-    // USUÁRIO E FILA DE LOGS OFFLINE
+    // AUTENTICAÇÃO (LOGIN, CADASTRO E PERFIL)
     // ========================================================================
-    function atualizarBotaoUsuario() {
-      const nome = ESTADO_HUB.usuario || '';
-      document.getElementById('user-name-label').textContent = nome || 'Identificar-se';
-      document.getElementById('user-avatar').textContent = nome ? nome.trim().charAt(0).toUpperCase() : '?';
+    let _fotoCadastroBase64 = '';
+
+    function alternarAbaAuth(aba) {
+      const ehLogin = aba === 'login';
+      document.getElementById('tab-login').classList.toggle('active', ehLogin);
+      document.getElementById('tab-cadastro').classList.toggle('active', !ehLogin);
+      document.getElementById('form-login').style.display = ehLogin ? 'block' : 'none';
+      document.getElementById('form-cadastro').style.display = ehLogin ? 'none' : 'block';
+      document.getElementById('auth-subtitle').textContent = ehLogin ? 'Entre com seu usuário e senha' : 'Crie sua conta individual';
+      document.getElementById('auth-err').style.display = 'none';
     }
 
-    async function enfileirarLog(appId, appNome, acao, detalhes) {
-      if (!ESTADO_HUB.usuario) return;
-      const item = {
-        usuario: ESTADO_HUB.usuario,
-        appId: appId || 'hub',
-        appNome: appNome || 'Aplicativo da Família',
-        acao: acao || 'acesso',
-        detalhes: detalhes || '',
-        dispositivo: detectarDispositivo()
-      };
-      // Em modo offline-first, nunca trava a navegação: guarda na fila local
-      // e envia quando sincronizar ou em segundo plano se online após salvar
-      const fila = (await HUB_DB.get('meta', 'log_queue')) || [];
-      fila.push(item);
-      await HUB_DB.set('meta', 'log_queue', fila.slice(-60));
+    function mostrarErroAuth(msg) {
+      const el = document.getElementById('auth-err');
+      el.textContent = msg;
+      el.style.display = 'block';
     }
 
-    async function enviarFilaDeLogs() {
-      const fila = (await HUB_DB.get('meta', 'log_queue')) || [];
-      if (fila.length === 0) return;
-      const restantes = [];
-      for (const item of fila) {
-        try {
-          await chamarBackend('registrarLog', [item], true);
-        } catch (e) {
-          restantes.push(item);
-          break;
-        }
+    document.getElementById('cad-foto-inp').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        _fotoCadastroBase64 = await comprimirFoto(file, 180);
+        document.getElementById('cad-avatar-prev').innerHTML = `<img src="${_fotoCadastroBase64}" alt="Foto" />`;
+      } catch (err) {
+        notificar('Não foi possível ler a imagem.');
       }
-      await HUB_DB.set('meta', 'log_queue', restantes);
-    }
+    });
 
-    async function enviarPendenciasOffline() {
-      const pend = (await HUB_DB.get('meta', 'pending_saves')) || {};
-      const ids = Object.keys(pend);
-      for (const appId of ids) {
-        const entry = pend[appId];
-        try {
-          await chamarBackend('salvarDados', [appId, entry.dados, entry.contexto], true);
-          delete pend[appId];
-          await HUB_DB.set('appdata', appId, { data: entry.dados, syncedAt: new Date().toISOString(), dirty: false });
-        } catch (e) {
-          // Mantém pendente se falhar
-        }
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login-submit');
+      document.getElementById('auth-err').style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+      try {
+        const res = await chamarBackend('authLogin', [{
+          login: document.getElementById('login-user').value.trim(),
+          senha: document.getElementById('login-pass').value,
+          dispositivo: detectarDispositivo()
+        }], true);
+        ESTADO_HUB.sessao = res;
+        ESTADO_HUB.desbloqueadoNaSessao = true;
+        salvarSessaoLocal(res);
+        document.getElementById('auth-screen').classList.remove('open');
+        atualizarHeaderUsuario();
+        await carregarHomeAposLogin();
+      } catch (err) {
+        mostrarErroAuth(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar no App';
       }
-      ESTADO_HUB.pendingSaves = pend;
-      await HUB_DB.set('meta', 'pending_saves', pend);
+    });
+
+    document.getElementById('form-cadastro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-cad-submit');
+      document.getElementById('auth-err').style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Criando conta...';
+      try {
+        const res = await chamarBackend('authCadastrar', [{
+          nome: document.getElementById('cad-nome').value.trim(),
+          login: document.getElementById('cad-user').value.trim(),
+          senha: document.getElementById('cad-pass').value,
+          foto: _fotoCadastroBase64,
+          dispositivo: detectarDispositivo()
+        }], true);
+        ESTADO_HUB.sessao = res;
+        ESTADO_HUB.desbloqueadoNaSessao = true;
+        salvarSessaoLocal(res);
+        document.getElementById('auth-screen').classList.remove('open');
+        atualizarHeaderUsuario();
+        notificar(res.usuario.role === 'master' ? 'Conta Master Admin criada!' : `Bem-vindo(a), ${res.usuario.nome}!`);
+        await carregarHomeAposLogin();
+      } catch (err) {
+        mostrarErroAuth(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Criar Conta e Entrar';
+      }
+    });
+
+    function atualizarHeaderUsuario() {
+      const u = ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario;
+      const lbl = document.getElementById('user-name-label');
+      const av = document.getElementById('user-avatar');
+      const roleTag = document.getElementById('user-role-tag');
+      if (!u) {
+        lbl.textContent = 'Entrar';
+        av.textContent = '?';
+        roleTag.textContent = 'Família Zanon';
+        return;
+      }
+      lbl.textContent = u.nome;
+      roleTag.textContent = u.role === 'master' ? '🛡️ Master Admin' : `@${u.login}`;
+      if (u.foto) {
+        av.innerHTML = `<img src="${u.foto}" alt="${escaparHtml(u.nome)}" />`;
+      } else {
+        av.textContent = u.nome.trim().charAt(0).toUpperCase();
+      }
     }
 
-    function abrirSheetUsuario(permitirFechar) {
-      const chipsHtml = ESTADO_HUB.usuariosConhecidos.length
-        ? `<div class="user-chips">${ESTADO_HUB.usuariosConhecidos.map(u => `<button type="button" class="user-chip-btn" data-pick-user="${escaparHtml(u)}">${escaparHtml(u)}</button>`).join('')}</div>`
-        : '';
+    function abrirPerfilUsuario() {
+      const u = ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario;
+      if (!u) { abrirTelaAuth(); return; }
+      haptic();
+      let novaFoto = u.foto || '';
+
       openSheet({
-        title: 'Quem está usando?',
-        subtitle: 'Salvo neste celular para registrar quem editou cada item.',
-        closable: permitirFechar,
+        title: 'Meu Perfil & Segurança',
+        subtitle: `@${u.login} • ${u.role === 'master' ? 'Administrador Master' : 'Membro'}`,
         html: `
-          ${chipsHtml}
-          <form id="hub-user-form" class="modal-form">
-            <input id="hub-user-inp" class="modal-input" type="text" placeholder="Digite seu nome..." maxlength="40" required />
-            <button type="submit" class="btn btn-primary">Entrar</button>
-          </form>
+          <div class="avatar-picker">
+            <div class="avatar-preview" id="perf-av">${u.foto ? `<img src="${u.foto}" />` : escaparHtml(u.nome.charAt(0).toUpperCase())}</div>
+            <div style="flex:1;">
+              <div style="font-size:14px; font-weight:800;">${escaparHtml(u.nome)}</div>
+              <div style="display:flex; gap:6px; margin-top:6px;">
+                <label class="btn" style="padding:6px 10px; font-size:12px;">
+                  📷 Trocar Foto
+                  <input id="perf-foto-inp" type="file" accept="image/*" style="display:none;" />
+                </label>
+                ${u.foto ? `<button type="button" class="btn" id="perf-foto-rem" style="padding:6px 10px; font-size:12px;">Remover</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label>Nome exibido</label>
+            <input id="perf-nome" class="auth-inp" type="text" value="${escaparHtml(u.nome)}" />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong style="font-size:13px; display:block;">🔐 Bloqueio 3×3 ao abrir o Hub</strong>
+              <small style="font-size:11px; color:#64748b;">Pede desenho de padrão sempre que abrir o app</small>
+            </div>
+            <input type="checkbox" id="perf-hub-lock" ${u.hubLockAtivo ? 'checked' : ''} />
+          </div>
+
+          <button type="button" class="btn" id="perf-btn-padrao" style="width:100%; margin-bottom:12px;">
+            🧩 ${u.padraoHash ? 'Alterar meu Padrão 3×3' : 'Definir Padrão 3×3 (Hub e Cofre)'}
+          </button>
+
+          <details style="margin-bottom:14px; background:#f8fafc; padding:10px 12px; border-radius:14px; border:1px solid var(--border);">
+            <summary style="font-size:13px; font-weight:700; cursor:pointer;">🔑 Alterar senha de login</summary>
+            <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+              <input id="perf-senha-atual" class="auth-inp" type="password" placeholder="Senha atual" />
+              <input id="perf-senha-nova" class="auth-inp" type="password" placeholder="Nova senha (mín. 4 dígitos)" />
+            </div>
+          </details>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn btn-danger" id="perf-sair">Sair da Conta</button>
+            <button type="button" class="btn btn-primary" id="perf-salvar">Salvar Perfil</button>
+          </div>
         `,
         onReady: (body) => {
-          body.querySelectorAll('[data-pick-user]').forEach(btn => {
-            btn.addEventListener('click', () => definirUsuario(btn.dataset.pickUser));
+          body.querySelector('#perf-foto-inp').addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            novaFoto = await comprimirFoto(f, 180);
+            body.querySelector('#perf-av').innerHTML = `<img src="${novaFoto}" />`;
           });
-          body.querySelector('#hub-user-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            definirUsuario(body.querySelector('#hub-user-inp').value);
+          const btnRem = body.querySelector('#perf-foto-rem');
+          if (btnRem) {
+            btnRem.addEventListener('click', () => {
+              novaFoto = '';
+              body.querySelector('#perf-av').textContent = u.nome.charAt(0).toUpperCase();
+            });
+          }
+          body.querySelector('#perf-btn-padrao').addEventListener('click', async () => {
+            closeSheet();
+            await configurarNovoPadraoUsuario('Definir Padrão 3×3');
+          });
+          body.querySelector('#perf-salvar').addEventListener('click', async () => {
+            const nome = body.querySelector('#perf-nome').value.trim();
+            const hubLock = body.querySelector('#perf-hub-lock').checked;
+            const senhaAtual = body.querySelector('#perf-senha-atual').value;
+            const novaSenha = body.querySelector('#perf-senha-nova').value;
+
+            if (hubLock && !u.padraoHash) {
+              closeSheet();
+              const novoHash = await configurarNovoPadraoUsuario('Crie seu Padrão 3×3');
+              if (!novoHash) return;
+            }
+
+            try {
+              const res = await chamarBackend('authAtualizarPerfil', [{
+                token: ESTADO_HUB.sessao.token,
+                nome,
+                foto: novaFoto,
+                hubLockAtivo: hubLock,
+                senhaAtual,
+                novaSenha
+              }], true);
+              ESTADO_HUB.sessao.usuario = res.usuario;
+              salvarSessaoLocal(ESTADO_HUB.sessao);
+              atualizarHeaderUsuario();
+              closeSheet();
+              notificar('Perfil atualizado!');
+            } catch (err) {
+              notificar(err.message);
+            }
+          });
+          body.querySelector('#perf-sair').addEventListener('click', () => {
+            if (!confirm('Sair da sua conta neste aparelho?')) return;
+            closeSheet();
+            ESTADO_HUB.sessao = null;
+            salvarSessaoLocal(null);
+            voltarMenu();
+            abrirTelaAuth();
           });
         }
       });
     }
 
-    function definirUsuario(nome) {
-      const limpo = String(nome || '').trim();
-      if (!limpo) return;
-      ESTADO_HUB.usuario = limpo;
-      localStorage.setItem(STORAGE_USER_KEY, limpo);
-      atualizarBotaoUsuario();
-      if (!ESTADO_HUB.usuariosConhecidos.some(u => u.toLowerCase() === limpo.toLowerCase())) {
-        ESTADO_HUB.usuariosConhecidos.push(limpo);
-        HUB_DB.set('meta', 'usuarios', ESTADO_HUB.usuariosConhecidos);
-      }
-      closeSheet();
-      notificar(`Olá, ${limpo}!`);
-      enfileirarLog('hub', 'Aplicativo da Família', 'definir_usuario', `Usuário ativo: ${limpo}`);
+    async function abrirTelaAuth() {
+      document.getElementById('auth-screen').classList.add('open');
+      try {
+        const st = await chamarBackend('authStatusSistema', [], false);
+        if (st && st.primeiroAcesso) {
+          document.getElementById('auth-master-tip').style.display = 'block';
+          alternarAbaAuth('cadastro');
+        } else {
+          document.getElementById('auth-master-tip').style.display = 'none';
+          alternarAbaAuth('login');
+        }
+      } catch (e) {}
+    }
+
+    // ========================================================================
+    // MENU OPÇÕES, ORGANIZAR APPS, TICKETS E COMPARTILHAR WHATSAPP
+    // ========================================================================
+    function compartilharWhatsApp() {
+      const texto = [
+        '📱 *Aplicativo da Família*',
+        '',
+        'Acesse pelo link abaixo e toque em *Instalar* (ou *Adicionar à tela inicial*) para usar em tela cheia no celular:',
+        PUBLIC_APP_URL,
+        '',
+        'Ao abrir, toque em *Criar Conta* para definir seu usuário, senha e foto de perfil!'
+      ].join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    }
+
+    function abrirOrganizarApps() {
+      const lista = Object.values(window.APP_HUB.apps);
+      const u = ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario;
+      const ocultosSet = new Set((u && Array.isArray(u.ocultos)) ? u.ocultos : []);
+
+      openSheet({
+        title: 'Organizar Tela Inicial',
+        subtitle: 'Marque os aplicativos que você quer ver no seu menu',
+        html: `
+          <div>
+            ${lista.map(a => `
+              <label class="toggle-row" style="cursor:pointer;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="font-size:22px;">${escaparHtml(a.icone || '🧩')}</span>
+                  <strong style="font-size:14px;">${escaparHtml(a.nome)}</strong>
+                </div>
+                <input type="checkbox" data-vis-app="${escaparHtml(a.id)}" ${!ocultosSet.has(a.id) ? 'checked' : ''} />
+              </label>
+            `).join('')}
+          </div>
+          <button type="button" class="btn btn-primary" id="org-salvar" style="width:100%; padding:12px; margin-top:8px;">Salvar Tela Inicial</button>
+        `,
+        onReady: (body) => {
+          body.querySelector('#org-salvar').addEventListener('click', async () => {
+            const novosOcultos = [];
+            body.querySelectorAll('[data-vis-app]').forEach(chk => {
+              if (!chk.checked) novosOcultos.push(chk.dataset.visApp);
+            });
+            if (u) {
+              u.ocultos = novosOcultos;
+              salvarSessaoLocal(ESTADO_HUB.sessao);
+              chamarBackend('authAtualizarPerfil', [{ token: ESTADO_HUB.sessao.token, ocultos: novosOcultos }], true).catch(() => {});
+            }
+            closeSheet();
+            renderizarMenu();
+            notificar('Tela inicial atualizada!');
+          });
+        }
+      });
+    }
+
+    function abrirCentralTickets() {
+      const apps = Object.values(window.APP_HUB.apps);
+      openSheet({
+        title: '🎫 Tickets — Erros & Melhorias',
+        subtitle: 'Reporte um bug ou sugira uma melhoria para o app',
+        html: `
+          <form id="tk-form" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <select id="tk-tipo" class="auth-inp" style="padding:10px;">
+                <option value="melhoria">💡 Melhoria / Ideia</option>
+                <option value="bug">🐞 Erro / Bug</option>
+              </select>
+              <select id="tk-app" class="auth-inp" style="padding:10px;">
+                <option value="hub|Hub / Geral">🏠 Hub / Geral</option>
+                ${apps.map(a => `<option value="${escaparHtml(a.id)}|${escaparHtml(a.nome)}">${escaparHtml(a.icone || '🧩')} ${escaparHtml(a.nome)}</option>`).join('')}
+              </select>
+            </div>
+            <input id="tk-titulo" class="auth-inp" type="text" placeholder="Resumo curto (ex: Carteirinha Unimed antiga)" required />
+            <textarea id="tk-desc" class="auth-inp" style="min-height:72px; font-family:inherit;" placeholder="Explique o que aconteceu ou o que gostaria de melhorar..."></textarea>
+            <button type="submit" id="tk-submit" class="btn btn-primary" style="padding:12px;">Enviar Ticket</button>
+          </form>
+
+          <div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; margin-bottom:8px;">Meus Tickets Enviados</div>
+          <div id="tk-lista" style="font-size:13px; color:#64748b;">Carregando...</div>
+        `,
+        onReady: (body) => {
+          const carregarLista = () => {
+            chamarBackend('listarTickets', [ESTADO_HUB.sessao.token], false)
+              .then(res => {
+                const list = (res && res.tickets) ? res.tickets : [];
+                const el = body.querySelector('#tk-lista');
+                if (!el) return;
+                if (list.length === 0) {
+                  el.innerHTML = '<div style="text-align:center; padding:14px; color:#94a3b8;">Nenhum ticket enviado ainda.</div>';
+                  return;
+                }
+                el.innerHTML = list.slice(0, 15).map(t => `
+                  <div class="adm-card" style="padding:11px;">
+                    <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:4px;">
+                      <span class="badge ${t.tipo === 'bug' ? 'b-bug' : 'b-melhoria'}">${t.tipo === 'bug' ? '🐞 Bug' : '💡 Ideia'} • ${escaparHtml(t.appNome)}</span>
+                      <span class="badge b-${escaparHtml(t.status)}">${t.status === 'novo' ? 'Novo' : t.status === 'analise' ? 'Em análise' : 'Resolvido'}</span>
+                    </div>
+                    <div style="font-weight:800; color:#0f172a; font-size:13px;">${escaparHtml(t.titulo)}</div>
+                    ${t.descricao ? `<div style="font-size:12px; color:#475569; margin-top:2px;">${escaparHtml(t.descricao)}</div>` : ''}
+                    ${t.respostaAdmin ? `<div style="font-size:12px; color:#1d4ed8; background:#eff6ff; padding:6px 8px; border-radius:8px; margin-top:6px;"><strong>Admin:</strong> ${escaparHtml(t.respostaAdmin)}</div>` : ''}
+                  </div>
+                `).join('');
+              })
+              .catch(() => {
+                const el = body.querySelector('#tk-lista');
+                if (el) el.textContent = 'Conecte-se à internet para consultar seus tickets.';
+              });
+          };
+          carregarLista();
+
+          body.querySelector('#tk-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = body.querySelector('#tk-submit');
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+            try {
+              const [appId, appNome] = body.querySelector('#tk-app').value.split('|');
+              await chamarBackend('criarTicket', [{
+                token: ESTADO_HUB.sessao.token,
+                tipo: body.querySelector('#tk-tipo').value,
+                appId,
+                appNome,
+                titulo: body.querySelector('#tk-titulo').value.trim(),
+                descricao: body.querySelector('#tk-desc').value.trim(),
+                dispositivo: detectarDispositivo()
+              }], true);
+              body.querySelector('#tk-titulo').value = '';
+              body.querySelector('#tk-desc').value = '';
+              notificar('Ticket registrado!');
+              carregarLista();
+            } catch (err) {
+              notificar(err.message);
+            } finally {
+              btn.disabled = false;
+              btn.textContent = 'Enviar Ticket';
+            }
+          });
+        }
+      });
     }
 
     function abrirMenuOpcoes() {
       haptic();
+      const u = ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario;
+      const ehMaster = u && u.role === 'master';
+
       openSheet({
         title: 'Opções do Hub',
-        subtitle: ESTADO_HUB.syncedAt ? `Última atualização: ${formatarDataHoraCurta(ESTADO_HUB.syncedAt)}` : 'Modo Offline-First ativo',
+        subtitle: ESTADO_HUB.syncedAt ? `Último sync: ${formatarDataHoraCurta(ESTADO_HUB.syncedAt)}` : 'Modo Offline-First ativo',
         html: `
           <div class="menu-action-list">
+            ${ehMaster ? `
+              <button type="button" class="menu-action-item admin-highlight" id="opt-admin">
+                <span style="font-size:21px;">🛡️</span>
+                <div>Painel Admin Master<small>Tickets, usuários cadastrados e histórico de logs</small></div>
+              </button>
+            ` : ''}
             <button type="button" class="menu-action-item" id="opt-sync">
               <span style="font-size:20px;">↻</span>
               <div>Sincronizar tudo agora<small>Baixa apps novos e atualiza dados do Drive</small></div>
             </button>
-            <button type="button" class="menu-action-item" id="opt-logs">
-              <span style="font-size:20px;">📋</span>
-              <div>Registro de Uso (Logs)<small>Ver histórico de quem usou os apps</small></div>
+            <button type="button" class="menu-action-item" id="opt-org">
+              <span style="font-size:20px;">🧩</span>
+              <div>Organizar Tela Inicial<small>Escolher quais apps mostrar ou ocultar</small></div>
             </button>
-            <button type="button" class="menu-action-item" id="opt-user">
+            <button type="button" class="menu-action-item" id="opt-tickets">
+              <span style="font-size:20px;">🎫</span>
+              <div>Abrir Ticket (Erro / Ideia)<small>Registrar melhoria ou problema em algum app</small></div>
+            </button>
+            <button type="button" class="menu-action-item" id="opt-zap">
+              <span style="font-size:20px;">📲</span>
+              <div>Compartilhar no WhatsApp<small>Enviar link e instruções para instalar no celular</small></div>
+            </button>
+            <button type="button" class="menu-action-item" id="opt-perfil">
               <span style="font-size:20px;">👤</span>
-              <div>Trocar usuário<small>Atual: ${escaparHtml(ESTADO_HUB.usuario || 'Não identificado')}</small></div>
+              <div>Meu Perfil & Segurança<small>Foto, senha, bloqueio 3×3 ou sair da conta</small></div>
             </button>
             <button type="button" class="menu-action-item" id="opt-clear">
               <span style="font-size:20px;">🧹</span>
-              <div>Limpar cache offline<small>Força baixar todos os apps e dados do zero</small></div>
+              <div>Limpar cache offline<small>Baixa todos os apps e dados do zero</small></div>
             </button>
           </div>
         `,
         onReady: (body) => {
+          const btnAdm = body.querySelector('#opt-admin');
+          if (btnAdm) btnAdm.addEventListener('click', () => { closeSheet(); abrirPainelAdmin(); });
           body.querySelector('#opt-sync').addEventListener('click', () => { closeSheet(); sincronizarTudo(true); });
-          body.querySelector('#opt-logs').addEventListener('click', () => { closeSheet(); abrirLogs(); });
-          body.querySelector('#opt-user').addEventListener('click', () => { closeSheet(); abrirSheetUsuario(true); });
+          body.querySelector('#opt-org').addEventListener('click', () => { closeSheet(); abrirOrganizarApps(); });
+          body.querySelector('#opt-tickets').addEventListener('click', () => { closeSheet(); abrirCentralTickets(); });
+          body.querySelector('#opt-zap').addEventListener('click', () => { closeSheet(); compartilharWhatsApp(); });
+          body.querySelector('#opt-perfil').addEventListener('click', () => { closeSheet(); abrirPerfilUsuario(); });
           body.querySelector('#opt-clear').addEventListener('click', async () => {
-            if (!confirm('Limpar dados em cache neste celular e baixar tudo novamente?')) return;
+            if (!confirm('Limpar cache local e baixar tudo novamente?')) return;
             closeSheet();
             await HUB_DB.clearAll();
             ESTADO_HUB.cachedAppIds.clear();
@@ -1138,21 +1823,212 @@
     }
 
     // ========================================================================
-    // API ENTREGUE PARA CADA APP (OFFLINE-FIRST + SYNC SOB DEMANDA)
+    // PAINEL ADMIN MASTER (TICKETS + USUÁRIOS + LOGS)
     // ========================================================================
+    let _admAba = 'tickets';
+    let _admData = null;
+    let _admLogs = null;
+
+    async function abrirPainelAdmin() {
+      ESTADO_HUB.appAbertoId = null;
+      document.getElementById('home-hero').style.display = 'none';
+      document.getElementById('menu-view').style.display = 'none';
+      document.getElementById('app-view').style.display = 'none';
+      document.getElementById('app-topbar').classList.add('visible');
+      document.getElementById('topbar-title').textContent = '🛡️ Painel Admin Master';
+      document.getElementById('btn-sync-app').style.display = 'none';
+
+      const view = document.getElementById('admin-view');
+      view.style.display = 'block';
+      view.innerHTML = '<div class="status-box">Carregando painel administrativo...</div>';
+
+      try {
+        await enviarFilaDeLogs();
+        const [painel, meses] = await Promise.all([
+          chamarBackend('adminPainel', [ESTADO_HUB.sessao.token], false),
+          chamarBackend('listarMesesDeLog', [], false)
+        ]);
+        _admData = painel;
+        const mesAtual = (meses && meses[0]) || '';
+        _admLogs = await chamarBackend('carregarLogs', [mesAtual], false);
+        renderizarPainelAdmin();
+      } catch (err) {
+        view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro ao carregar painel: ${escaparHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderizarPainelAdmin() {
+      const view = document.getElementById('admin-view');
+      const d = _admData || { usuarios: [], tickets: [], resumo: {} };
+      const regs = (_admLogs && _admLogs.registros) ? _admLogs.registros : [];
+
+      view.innerHTML = `
+        <div class="seg-tabs">
+          <button type="button" class="seg-tab ${_admAba === 'tickets' ? 'active' : ''}" data-atab="tickets">🎫 Tickets (${d.resumo.ticketsNovos || 0})</button>
+          <button type="button" class="seg-tab ${_admAba === 'usuarios' ? 'active' : ''}" data-atab="usuarios">👥 Usuários (${d.usuarios.length})</button>
+          <button type="button" class="seg-tab ${_admAba === 'logs' ? 'active' : ''}" data-atab="logs">📋 Logs</button>
+        </div>
+
+        ${_admAba === 'tickets' ? `
+          ${d.tickets.length === 0 ? '<div class="status-box">Nenhum ticket aberto até o momento.</div>' : d.tickets.map(t => `
+            <div class="adm-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+                <span class="badge ${t.tipo === 'bug' ? 'b-bug' : 'b-melhoria'}">${t.tipo === 'bug' ? '🐞 Bug' : '💡 Ideia'} • ${escaparHtml(t.appNome)}</span>
+                <span class="badge b-${escaparHtml(t.status)}">${t.status === 'novo' ? 'Novo' : t.status === 'analise' ? 'Em análise' : 'Resolvido'}</span>
+              </div>
+              <div style="font-size:15px; font-weight:800; color:#0f172a;">${escaparHtml(t.titulo)}</div>
+              ${t.descricao ? `<div style="font-size:13px; color:#475569; margin:4px 0 8px;">${escaparHtml(t.descricao)}</div>` : ''}
+              <div style="font-size:11px; color:#64748b; margin-bottom:8px;">Por <strong>${escaparHtml(t.autorNome)}</strong> (@${escaparHtml(t.autorLogin)}) • ${formatarDataHoraCurta(t.criadoEm)} • ${escaparHtml(t.dispositivo)}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn" style="padding:6px 10px; font-size:12px;" data-tk-st="${escaparHtml(t.id)}|analise">Em análise</button>
+                <button type="button" class="btn btn-primary" style="padding:6px 10px; font-size:12px;" data-tk-st="${escaparHtml(t.id)}|resolvido">✓ Resolver</button>
+                <button type="button" class="btn" style="padding:6px 10px; font-size:12px;" data-tk-resp="${escaparHtml(t.id)}">💬 Responder</button>
+              </div>
+              ${t.respostaAdmin ? `<div style="font-size:12px; color:#1d4ed8; background:#eff6ff; padding:7px 9px; border-radius:10px; margin-top:8px;"><strong>Sua nota:</strong> ${escaparHtml(t.respostaAdmin)}</div>` : ''}
+            </div>
+          `).join('')}
+        ` : _admAba === 'usuarios' ? `
+          ${d.usuarios.map(u => `
+            <div class="adm-card">
+              <div style="display:flex; align-items:center; gap:11px; margin-bottom:10px;">
+                <div class="user-avatar" style="width:42px; height:42px;">${u.foto ? `<img src="${u.foto}" />` : escaparHtml(u.nome.charAt(0).toUpperCase())}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:15px; font-weight:800;">${escaparHtml(u.nome)} ${u.role === 'master' ? '<span class="badge b-master">Master</span>' : ''}</div>
+                  <div style="font-size:12px; color:#64748b;">@${escaparHtml(u.login)} • Último acesso: ${formatarDataHoraCurta(u.ultimoLogin) || '—'}</div>
+                </div>
+                <span class="badge ${u.ativo ? 'b-resolvido' : 'b-novo'}">${u.ativo ? 'Ativo' : 'Bloqueado'}</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn" style="padding:6px 10px; font-size:12px;" data-u-reset="${escaparHtml(u.id)}">🔑 Resetar Senha</button>
+                <button type="button" class="btn" style="padding:6px 10px; font-size:12px;" data-u-pat="${escaparHtml(u.id)}">🧩 Limpar Padrão 3×3</button>
+                ${u.role !== 'master' ? `<button type="button" class="btn btn-danger" style="padding:6px 10px; font-size:12px;" data-u-toggle="${escaparHtml(u.id)}">${u.ativo ? 'Desativar' : 'Reativar'}</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        ` : `
+          ${regs.length === 0 ? '<div class="status-box">Nenhum registro de uso neste mês.</div>' : regs.slice(0, 80).map(r => `
+            <div class="adm-card" style="padding:10px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-bottom:4px;">
+                <span><span class="badge b-user">${escaparHtml(r.usuario)}</span> <span class="badge b-app">${escaparHtml(r.appNome)}</span></span>
+                <span>${formatarDataHoraCurta(r.dataHora)}</span>
+              </div>
+              <div style="font-size:13px; font-weight:600; color:#0f172a;">${escaparHtml(r.detalhes || r.acao)}</div>
+            </div>
+          `).join('')}
+        `}
+      `;
+
+      view.querySelectorAll('[data-atab]').forEach(b => b.addEventListener('click', () => { _admAba = b.dataset.atab; renderizarPainelAdmin(); }));
+
+      view.querySelectorAll('[data-tk-st]').forEach(b => {
+        b.addEventListener('click', async () => {
+          const [ticketId, status] = b.dataset.tkSt.split('|');
+          await chamarBackend('adminAtualizarTicket', [{ token: ESTADO_HUB.sessao.token, ticketId, status }], true);
+          const alvo = _admData.tickets.find(x => x.id === ticketId);
+          if (alvo) alvo.status = status;
+          _admData.resumo.ticketsNovos = _admData.tickets.filter(x => x.status === 'novo').length;
+          renderizarPainelAdmin();
+          notificar('Status do ticket atualizado!');
+        });
+      });
+
+      view.querySelectorAll('[data-tk-resp]').forEach(b => {
+        b.addEventListener('click', async () => {
+          const ticketId = b.dataset.tkResp;
+          const resp = prompt('Digite uma nota/resposta para este ticket:');
+          if (resp === null) return;
+          await chamarBackend('adminAtualizarTicket', [{ token: ESTADO_HUB.sessao.token, ticketId, respostaAdmin: resp }], true);
+          const alvo = _admData.tickets.find(x => x.id === ticketId);
+          if (alvo) alvo.respostaAdmin = resp;
+          renderizarPainelAdmin();
+          notificar('Resposta salva!');
+        });
+      });
+
+      view.querySelectorAll('[data-u-reset]').forEach(b => {
+        b.addEventListener('click', async () => {
+          const novaSenha = prompt('Digite a nova senha provisória (mín. 4 dígitos):');
+          if (!novaSenha || novaSenha.length < 4) return;
+          await chamarBackend('adminGerenciarUsuario', [{ token: ESTADO_HUB.sessao.token, userId: b.dataset.uReset, operacao: 'resetar_senha', novaSenha }], true);
+          notificar('Senha redefinida!');
+        });
+      });
+
+      view.querySelectorAll('[data-u-pat]').forEach(b => {
+        b.addEventListener('click', async () => {
+          if (!confirm('Limpar o padrão 3×3 deste usuário?')) return;
+          await chamarBackend('adminGerenciarUsuario', [{ token: ESTADO_HUB.sessao.token, userId: b.dataset.uPat, operacao: 'resetar_padrao' }], true);
+          notificar('Padrão 3×3 limpo!');
+        });
+      });
+
+      view.querySelectorAll('[data-u-toggle]').forEach(b => {
+        b.addEventListener('click', async () => {
+          await chamarBackend('adminGerenciarUsuario', [{ token: ESTADO_HUB.sessao.token, userId: b.dataset.uToggle, operacao: 'alternar_ativo' }], true);
+          const alvo = _admData.usuarios.find(u => u.id === b.dataset.uToggle);
+          if (alvo) alvo.ativo = !alvo.ativo;
+          renderizarPainelAdmin();
+          notificar('Status da conta atualizado!');
+        });
+      });
+    }
+
+    // ========================================================================
+    // FILA OFFLINE DE LOGS E SAVES + API DOS APPS
+    // ========================================================================
+    async function enfileirarLog(appId, appNome, acao, detalhes) {
+      const nome = (ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario && ESTADO_HUB.sessao.usuario.nome) || '';
+      if (!nome) return;
+      const fila = (await HUB_DB.get('meta', 'log_queue')) || [];
+      fila.push({
+        usuario: nome,
+        appId: appId || 'hub',
+        appNome: appNome || 'Aplicativo da Família',
+        acao: acao || 'acesso',
+        detalhes: detalhes || '',
+        dispositivo: detectarDispositivo()
+      });
+      await HUB_DB.set('meta', 'log_queue', fila.slice(-60));
+    }
+
+    async function enviarFilaDeLogs() {
+      const fila = (await HUB_DB.get('meta', 'log_queue')) || [];
+      if (fila.length === 0) return;
+      const restantes = [];
+      for (const item of fila) {
+        try { await chamarBackend('registrarLog', [item], true); }
+        catch (e) { restantes.push(item); break; }
+      }
+      await HUB_DB.set('meta', 'log_queue', restantes);
+    }
+
+    async function enviarPendenciasOffline() {
+      const pend = (await HUB_DB.get('meta', 'pending_saves')) || {};
+      for (const appId of Object.keys(pend)) {
+        const entry = pend[appId];
+        try {
+          await chamarBackend('salvarDados', [appId, entry.dados, entry.contexto], true);
+          delete pend[appId];
+          await HUB_DB.set('appdata', appId, { data: entry.dados, syncedAt: new Date().toISOString(), dirty: false });
+        } catch (e) {}
+      }
+      ESTADO_HUB.pendingSaves = pend;
+      await HUB_DB.set('meta', 'pending_saves', pend);
+    }
+
     function criarApiParaApp(app, forcarOnlineNaAbertura = false) {
       let primeiraCargaFeita = false;
+      const nomeAtual = () => (ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario && ESTADO_HUB.sessao.usuario.nome) || 'Anônimo';
+      const loginAtual = () => (ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario && ESTADO_HUB.sessao.usuario.login) || 'anon';
 
       return {
-        get usuario() {
-          return ESTADO_HUB.usuario || 'Anônimo';
-        },
+        get usuario() { return nomeAtual(); },
+        get usuarioLogin() { return loginAtual(); },
 
         async carregar(opts = {}) {
-          const forcarOnline = Boolean(opts && opts.forceOnline) || (primeiraCargaFeita) || forcarOnlineNaAbertura;
+          const forcarOnline = Boolean(opts && opts.forceOnline) || primeiraCargaFeita || forcarOnlineNaAbertura;
           primeiraCargaFeita = true;
 
-          // 1. Se não forçar online, retorna instantaneamente do cache local (0ms!)
           if (!forcarOnline) {
             const cached = await HUB_DB.get('appdata', app.id);
             if (cached && cached.data !== undefined && cached.data !== null) {
@@ -1160,21 +2036,15 @@
             }
           }
 
-          // 2. Busca no Google Drive (na 1ª abertura do app ou quando usuário clica em Sincronizar)
           try {
             const dados = await chamarBackend('carregarDados', [app.id], false);
             const finalData = (dados !== null && dados !== undefined)
               ? dados
               : JSON.parse(JSON.stringify(app.dadosIniciais || {}));
-            await HUB_DB.set('appdata', app.id, {
-              data: finalData,
-              syncedAt: new Date().toISOString(),
-              dirty: false
-            });
+            await HUB_DB.set('appdata', app.id, { data: finalData, syncedAt: new Date().toISOString(), dirty: false });
             ESTADO_HUB.cachedAppIds.add(app.id);
             return JSON.parse(JSON.stringify(finalData));
           } catch (err) {
-            // Fallback offline se falhar conexão
             const cached = await HUB_DB.get('appdata', app.id);
             if (cached && cached.data !== undefined && cached.data !== null) {
               notificar('Sem conexão — usando versão offline');
@@ -1187,31 +2057,21 @@
         async salvar(novosDados, logInfo) {
           const copia = JSON.parse(JSON.stringify(novosDados));
           const contexto = {
-            usuario: ESTADO_HUB.usuario || 'Anônimo',
+            usuario: nomeAtual(),
             appNome: app.nome,
             acao: (logInfo && logInfo.acao) ? logInfo.acao : 'salvar_dados',
             detalhes: (logInfo && logInfo.detalhes) ? logInfo.detalhes : 'Atualizou dados',
             dispositivo: detectarDispositivo()
           };
 
-          // Salva localmente na hora (nunca perde dados mesmo sem internet)
-          await HUB_DB.set('appdata', app.id, {
-            data: copia,
-            syncedAt: new Date().toISOString(),
-            dirty: true
-          });
+          await HUB_DB.set('appdata', app.id, { data: copia, syncedAt: new Date().toISOString(), dirty: true });
           ESTADO_HUB.cachedAppIds.add(app.id);
 
           try {
             const res = await chamarBackend('salvarDados', [app.id, copia, contexto], true);
-            await HUB_DB.set('appdata', app.id, {
-              data: copia,
-              syncedAt: new Date().toISOString(),
-              dirty: false
-            });
+            await HUB_DB.set('appdata', app.id, { data: copia, syncedAt: new Date().toISOString(), dirty: false });
             return res;
           } catch (e) {
-            // Salva na fila pendente para subir no próximo ↻
             const pend = (await HUB_DB.get('meta', 'pending_saves')) || {};
             pend[app.id] = { dados: copia, contexto, salvoEm: new Date().toISOString() };
             ESTADO_HUB.pendingSaves = pend;
@@ -1222,40 +2082,32 @@
           }
         },
 
-        registrarLog(acao, detalhes) {
-          return enfileirarLog(app.id, app.nome, acao, detalhes);
-        },
-
+        registrarLog(acao, detalhes) { return enfileirarLog(app.id, app.nome, acao, detalhes); },
         notificar,
         ui: window.APP_UI
       };
     }
 
     // ========================================================================
-    // EXECUÇÃO DOS APPS EM CACHE & SINCRONIZAÇÃO SOB DEMANDA
+    // CARREGAMENTO DO HUB & NAVEGAÇÃO
     // ========================================================================
     function registrarCodigosApps(arquivos) {
       window.APP_HUB.apps = {};
       ESTADO_HUB.metaArquivos = {};
       const erros = [];
-
       (arquivos || []).forEach(item => {
         const idsAntes = new Set(Object.keys(window.APP_HUB.apps));
         try {
           new Function(item.codigo)();
           Object.keys(window.APP_HUB.apps).forEach(id => {
             if (!idsAntes.has(id)) {
-              ESTADO_HUB.metaArquivos[id] = {
-                arquivo: item.arquivo,
-                atualizadoEm: item.atualizadoEm
-              };
+              ESTADO_HUB.metaArquivos[id] = { arquivo: item.arquivo, atualizadoEm: item.atualizadoEm };
             }
           });
         } catch (e) {
           erros.push(`${item.arquivo}: ${e.message}`);
         }
       });
-
       return erros;
     }
 
@@ -1267,47 +2119,38 @@
       atualizarStatusSync('Conectando ao Drive...', 'syncing');
 
       try {
-        // 1. Sobe alterações feitas offline antes de baixar
         await enviarPendenciasOffline();
 
-        // 2. Baixa lista atualizada de apps (.js) e usuários em paralelo
-        const [resApps, listaUsers] = await Promise.all([
-          chamarBackend('listarApps', [], false),
-          chamarBackend('listarUsuarios', [], false).catch(() => null)
-        ]);
+        const calls = [chamarBackend('listarApps', [], false)];
+        if (ESTADO_HUB.sessao && ESTADO_HUB.sessao.token) {
+          calls.push(chamarBackend('authObterPerfil', [ESTADO_HUB.sessao.token], false).catch(() => null));
+        }
+        const [resApps, resPerfil] = await Promise.all(calls);
+
+        if (resPerfil && resPerfil.usuario) {
+          ESTADO_HUB.sessao.usuario = resPerfil.usuario;
+          salvarSessaoLocal(ESTADO_HUB.sessao);
+          atualizarHeaderUsuario();
+        }
 
         const arquivos = (resApps && resApps.apps) ? resApps.apps : [];
         await HUB_DB.set('meta', 'apps_bundle', arquivos);
-
-        if (Array.isArray(listaUsers)) {
-          ESTADO_HUB.usuariosConhecidos = listaUsers;
-          await HUB_DB.set('meta', 'usuarios', listaUsers);
-        }
-
         const erros = registrarCodigosApps(arquivos);
 
-        // 3. Atualiza em paralelo os dados (.json) dos apps para ficarem 100% offline
         atualizarStatusSync('Atualizando dados offline...', 'syncing');
         const appList = Object.values(window.APP_HUB.apps);
         await Promise.allSettled(appList.map(async (app) => {
-          // Agenda consulta Google Calendar ao vivo, mas guarda config; todos os outros baixam JSON
           try {
             const dados = await chamarBackend('carregarDados', [app.id], false);
             const finalData = (dados !== null && dados !== undefined)
               ? dados
               : JSON.parse(JSON.stringify(app.dadosIniciais || {}));
-            await HUB_DB.set('appdata', app.id, {
-              data: finalData,
-              syncedAt: new Date().toISOString(),
-              dirty: false
-            });
+            await HUB_DB.set('appdata', app.id, { data: finalData, syncedAt: new Date().toISOString(), dirty: false });
             ESTADO_HUB.cachedAppIds.add(app.id);
           } catch (e) {}
         }));
 
-        // 4. Envia fila de logs em segundo plano
         enviarFilaDeLogs().catch(() => {});
-
         ESTADO_HUB.syncedAt = new Date().toISOString();
         await HUB_DB.set('meta', 'apps_synced_at', ESTADO_HUB.syncedAt);
 
@@ -1322,8 +2165,7 @@
         if (Object.keys(window.APP_HUB.apps).length === 0) {
           document.getElementById('menu-view').innerHTML = `
             <div class="status-box" style="color:#b91c1c;">
-              Não foi possível conectar ao Drive.<br>
-              <small>${escaparHtml(err.message)}</small><br><br>
+              Não foi possível conectar ao Drive.<br><small>${escaparHtml(err.message)}</small><br><br>
               <button class="btn btn-primary" onclick="sincronizarTudo(true)">Tentar novamente</button>
             </div>`;
         } else if (mostrarFeedback) {
@@ -1335,30 +2177,25 @@
       }
     }
 
-    function corGradiente(hex) {
-      return `linear-gradient(135deg, ${hex || '#2563eb'} 0%, ${hex || '#2563eb'}dd 100%)`;
-    }
-
     function renderizarMenu(erros = []) {
       const menu = document.getElementById('menu-view');
-      const lista = Object.values(window.APP_HUB.apps);
+      const todos = Object.values(window.APP_HUB.apps);
 
-      if (lista.length === 0) {
-        menu.innerHTML = `
-          <div class="status-box">
-            <strong>Nenhum aplicativo carregado.</strong><br>
-            Toque em <strong>↻</strong> no topo para conectar ao Google Drive.
-          </div>`;
+      if (todos.length === 0) {
+        menu.innerHTML = `<div class="status-box"><strong>Nenhum app carregado.</strong><br>Toque em <strong>↻</strong> no topo para conectar ao Drive.</div>`;
         return;
       }
 
-      // Ordem amigável: apps mais usados no dia a dia primeiro
+      const u = ESTADO_HUB.sessao && ESTADO_HUB.sessao.usuario;
+      const ocultos = new Set((u && Array.isArray(u.ocultos)) ? u.ocultos : []);
+      const visiveis = todos.filter(a => !ocultos.has(a.id));
+
       const prioridade = [
-        'lista-compras', 'documentacao-familia', 'carros-familia',
-        'agenda-familia', 'calendario-colegio', 'materiais-escolares',
-        'financeiro-lite', 'placar-jogos'
+        'lista-compras', 'documentacao-familia', 'carros-familia', 'casas-imoveis',
+        'senhas-familia', 'financeiro-lite', 'esportes-familia',
+        'agenda-familia', 'calendario-colegio', 'materiais-escolares', 'placar-jogos'
       ];
-      lista.sort((a, b) => {
+      visiveis.sort((a, b) => {
         const ia = prioridade.indexOf(a.id);
         const ib = prioridade.indexOf(b.id);
         return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
@@ -1366,31 +2203,31 @@
 
       let html = `
         <div class="section-label">
-          <span>Meus Apps</span>
-          <span>${lista.length} disponíveis</span>
+          <span>Meus Apps (${visiveis.length})</span>
+          <button type="button" class="section-link" onclick="abrirOrganizarApps()">Organizar</button>
         </div>
-        <div class="app-grid">
       `;
 
-      lista.forEach(app => {
-        const cor = app.cor || '#2563eb';
-        const isCached = ESTADO_HUB.cachedAppIds.has(app.id);
-        html += `
-          <div class="app-tile" onclick="abrirApp('${escaparHtml(app.id)}')">
-            <div class="tile-glow" style="background:${escaparHtml(cor)};"></div>
-            ${isCached ? '<span class="tile-dot-cached" title="Salvo offline"></span>' : ''}
-            <div class="tile-icon" style="background:${corGradiente(escaparHtml(cor))};">${escaparHtml(app.icone || '🧩')}</div>
-            <div class="tile-name">${escaparHtml(app.nome)}</div>
-          </div>`;
-      });
-
-      html += '</div>';
+      if (visiveis.length === 0) {
+        html += `<div class="status-box">Todos os apps estão ocultos.<br><br><button class="btn btn-primary" onclick="abrirOrganizarApps()">Escolher apps</button></div>`;
+      } else {
+        html += '<div class="app-grid">';
+        visiveis.forEach(app => {
+          const cor = app.cor || '#2563eb';
+          const isCached = ESTADO_HUB.cachedAppIds.has(app.id);
+          html += `
+            <div class="app-tile" onclick="abrirApp('${escaparHtml(app.id)}')">
+              <div class="tile-glow" style="background:${escaparHtml(cor)};"></div>
+              ${isCached ? '<span class="tile-dot-cached"></span>' : ''}
+              <div class="tile-icon" style="background:linear-gradient(135deg, ${escaparHtml(cor)} 0%, ${escaparHtml(cor)}dd 100%);">${escaparHtml(app.icone || '🧩')}</div>
+              <div class="tile-name">${escaparHtml(app.nome)}</div>
+            </div>`;
+        });
+        html += '</div>';
+      }
 
       if (erros && erros.length > 0) {
-        html += `
-          <div class="status-box" style="margin-top:14px; color:#b91c1c; text-align:left; font-size:12px;">
-            <strong>Aviso ao carregar scripts:</strong><br>${erros.map(escaparHtml).join('<br>')}
-          </div>`;
+        html += `<div class="status-box" style="margin-top:14px; color:#b91c1c; text-align:left; font-size:12px;"><strong>Avisos:</strong><br>${erros.map(escaparHtml).join('<br>')}</div>`;
       }
 
       menu.innerHTML = html;
@@ -1404,7 +2241,7 @@
       ESTADO_HUB.appAbertoId = id;
       document.getElementById('home-hero').style.display = 'none';
       document.getElementById('menu-view').style.display = 'none';
-      document.getElementById('logs-view').style.display = 'none';
+      document.getElementById('admin-view').style.display = 'none';
 
       const topbar = document.getElementById('app-topbar');
       topbar.classList.add('visible');
@@ -1413,9 +2250,8 @@
 
       const view = document.getElementById('app-view');
       view.style.display = 'block';
-
       if (forcarOnline || !ESTADO_HUB.cachedAppIds.has(id)) {
-        view.innerHTML = '<div class="status-box">Carregando dados...</div>';
+        view.innerHTML = '<div class="status-box">Carregando...</div>';
       }
 
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1449,7 +2285,7 @@
       document.getElementById('app-topbar').classList.remove('visible');
       document.getElementById('app-view').style.display = 'none';
       document.getElementById('app-view').innerHTML = '';
-      document.getElementById('logs-view').style.display = 'none';
+      document.getElementById('admin-view').style.display = 'none';
       document.getElementById('home-hero').style.display = 'block';
       document.getElementById('menu-view').style.display = 'block';
       atualizarStatusSync();
@@ -1458,108 +2294,17 @@
     }
 
     // ========================================================================
-    // LOGS (ESTILO LISTA MOBILE COMPACTA)
+    // INICIALIZAÇÃO
     // ========================================================================
-    let _dadosLogAtual = null;
-    let _mesesDisponiveis = [];
-
-    function abrirLogs() {
-      ESTADO_HUB.appAbertoId = null;
-      document.getElementById('home-hero').style.display = 'none';
-      document.getElementById('menu-view').style.display = 'none';
-      document.getElementById('app-view').style.display = 'none';
-      document.getElementById('app-topbar').classList.add('visible');
-      document.getElementById('topbar-title').textContent = '📋 Histórico de Uso';
-      document.getElementById('btn-sync-app').style.display = 'none';
-
-      const view = document.getElementById('logs-view');
-      view.style.display = 'block';
-      view.innerHTML = '<div class="status-box">Conectando para ler logs...</div>';
-
-      enviarFilaDeLogs().finally(() => {
-        chamarBackend('listarMesesDeLog', [], false)
-          .then(meses => {
-            _mesesDisponiveis = meses || [];
-            carregarLogsMes(_mesesDisponiveis[0] || '');
-          })
-          .catch(err => {
-            view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Sem conexão para carregar logs.<br><small>${escaparHtml(err.message)}</small></div>`;
-          });
-      });
-    }
-
-    function carregarLogsMes(mes) {
-      const view = document.getElementById('logs-view');
-      view.innerHTML = '<div class="status-box">Carregando registros...</div>';
-      chamarBackend('carregarLogs', [mes], false)
-        .then(dados => {
-          _dadosLogAtual = dados;
-          renderizarTelaLogs();
-        })
-        .catch(err => {
-          view.innerHTML = `<div class="status-box" style="color:#b91c1c;">Erro: ${escaparHtml(err.message)}</div>`;
-        });
-    }
-
-    function renderizarTelaLogs(filtroUsuario = 'Todos', filtroApp = 'Todos') {
-      const view = document.getElementById('logs-view');
-      const dados = _dadosLogAtual || { mes: '', registros: [] };
-      const registros = dados.registros || [];
-      const usuarios = ['Todos', ...new Set(registros.map(r => r.usuario))];
-      const apps = ['Todos', ...new Set(registros.map(r => r.appNome))];
-      const filtrados = registros.filter(r =>
-        (filtroUsuario === 'Todos' || r.usuario === filtroUsuario) &&
-        (filtroApp === 'Todos' || r.appNome === filtroApp)
-      );
-
-      view.innerHTML = `
-        <div class="log-controls">
-          <select id="log-mes" class="log-select">
-            ${_mesesDisponiveis.map(m => `<option value="${m}" ${m === dados.mes ? 'selected' : ''}>${m}</option>`).join('')}
-          </select>
-          <select id="log-user" class="log-select">
-            ${usuarios.map(u => `<option value="${escaparHtml(u)}" ${u === filtroUsuario ? 'selected' : ''}>${escaparHtml(u)}</option>`).join('')}
-          </select>
-          <select id="log-app" class="log-select">
-            ${apps.map(a => `<option value="${escaparHtml(a)}" ${a === filtroApp ? 'selected' : ''}>${escaparHtml(a)}</option>`).join('')}
-          </select>
-        </div>
-        ${filtrados.length === 0
-          ? '<div class="status-box">Nenhum registro encontrado.</div>'
-          : filtrados.slice(0, 80).map(r => `
-              <div class="log-card-item">
-                <div class="log-card-top">
-                  <span><span class="badge badge-user">${escaparHtml(r.usuario)}</span> <span class="badge badge-app">${escaparHtml(r.appNome)}</span></span>
-                  <span>${formatarDataHoraCurta(r.dataHora)}</span>
-                </div>
-                <div style="font-size:13px; color:#0f172a; font-weight:600;">${escaparHtml(r.detalhes || r.acao)}</div>
-              </div>
-            `).join('')
-        }
-      `;
-
-      view.querySelector('#log-mes').addEventListener('change', (e) => carregarLogsMes(e.target.value));
-      view.querySelector('#log-user').addEventListener('change', (e) => renderizarTelaLogs(e.target.value, view.querySelector('#log-app').value));
-      view.querySelector('#log-app').addEventListener('change', (e) => renderizarTelaLogs(view.querySelector('#log-user').value, e.target.value));
-    }
-
-    // ========================================================================
-    // INICIALIZAÇÃO INSTANTÂNEA (OFFLINE-FIRST)
-    // ========================================================================
-    async function iniciarSistema() {
-      atualizarBotaoUsuario();
-
-      // Carrega estado salvo no aparelho (0ms, sem rede!)
-      const [bundle, syncedAt, users, pend, keys] = await Promise.all([
+    async function carregarHomeAposLogin() {
+      const [bundle, syncedAt, pend, keys] = await Promise.all([
         HUB_DB.get('meta', 'apps_bundle'),
         HUB_DB.get('meta', 'apps_synced_at'),
-        HUB_DB.get('meta', 'usuarios'),
         HUB_DB.get('meta', 'pending_saves'),
         HUB_DB.getAllKeys('appdata')
       ]);
 
       ESTADO_HUB.syncedAt = syncedAt;
-      ESTADO_HUB.usuariosConhecidos = Array.isArray(users) ? users : [];
       ESTADO_HUB.pendingSaves = pend || {};
       ESTADO_HUB.cachedAppIds = new Set(keys || []);
 
@@ -1567,16 +2312,47 @@
         const erros = registrarCodigosApps(bundle);
         renderizarMenu(erros);
         atualizarStatusSync();
-        if (!ESTADO_HUB.usuario) abrirSheetUsuario(false);
       } else {
-        // Primeira abertura no celular: exibe skeleton e baixa tudo do Drive
         document.getElementById('menu-view').innerHTML = `
-          <div class="section-label"><span>Carregando seus apps pela primeira vez...</span></div>
+          <div class="section-label"><span>Carregando seus apps...</span></div>
           <div class="skel-grid">${'<div class="skel-card"></div>'.repeat(6)}</div>
         `;
         await sincronizarTudo(false);
-        if (!ESTADO_HUB.usuario) abrirSheetUsuario(false);
       }
+    }
+
+    async function iniciarSistema() {
+      atualizarHeaderUsuario();
+
+      if (!ESTADO_HUB.sessao || !ESTADO_HUB.sessao.token || !ESTADO_HUB.sessao.usuario) {
+        await abrirTelaAuth();
+        return;
+      }
+
+      // Se usuário ativou bloqueio 3x3 global do Hub, pede antes de liberar
+      const u = ESTADO_HUB.sessao.usuario;
+      if (u.hubLockAtivo && u.padraoHash && !ESTADO_HUB.desbloqueadoNaSessao) {
+        await carregarHomeAposLogin();
+        const ok = await openPatternLock({
+          title: `Olá, ${u.nome.split(' ')[0]}`,
+          subtitle: 'Desenhe seu padrão para acessar o aplicativo',
+          cancellable: false,
+          altText: 'Entrar com senha',
+          onAlt: () => {
+            ESTADO_HUB.sessao = null;
+            salvarSessaoLocal(null);
+            abrirTelaAuth();
+          },
+          validate: async (seq) => {
+            const h = await hashTexto(seq);
+            return h === u.padraoHash ? { ok: true } : { ok: false, msg: 'Padrão incorreto!' };
+          }
+        });
+        if (ok) ESTADO_HUB.desbloqueadoNaSessao = true;
+        return;
+      }
+
+      await carregarHomeAposLogin();
     }
 
     iniciarSistema();
